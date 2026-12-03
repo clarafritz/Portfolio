@@ -1,9 +1,11 @@
 /* ----------------------------
 App.jsx -> Composant principal de l'application React
 
-==> Affiche les diff parties du portfolio 
+==> Affiche les diff parties du portfolio (+ charge BDD)
 ---------------------------- */
 import './App.css'
+import { useState, useEffect } from 'react';
+import { fetchPortfolioData } from './services/api';
 import Navbar from './components/layout/Navbar';
 import About from './components/sections/About/About';
 
@@ -11,32 +13,82 @@ import About from './components/sections/About/About';
 //Paramètre : aucun 
 //Return : du JSX (élément affiché par React)
 function App() {
+  // state: data portfolio 
+  const [portfolioData, setPortfolioData] = useState({
+    profil: null,
+    projets: [],
+    competences: [],
+    experiences: [],
+    certifications: [],
+  });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  //state: afficher vue guest / admi
+  const [isAdminView, setIsAdminView] = useState(window.location.hash === '#admin');
+
+  // Fonction : Recup data portfolio depuis API Express
+  const loadPortfolioData = async () => {
+    try {
+      setLoading(true);
+      const data = await fetchPortfolioData();
+      setPortfolioData(data);
+      setError("");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadPortfolioData();
+  }, []);
+  const profil = portfolioData.profil;
+
+
+
+
   return (
     <> 
-      <Navbar />
+      <Navbar 
+        profil={profil}
+        isAdminView={isAdminView}
+        onToggleView={() => setIsAdminView(!isAdminView)}
+      />
 
-      <main>
-        <section className='hero' id='home'>
+      {isAdminView ? (
+        <main className='admin-content'>
+          <h1>Bienvenue dans l'espace Admin</h1>
+          <p>En cours</p>
+          <button type='button' onClick={() => setIsAdminView(false)}>Retour au portfolio</button>
+        </main>
+      ) : (
 
-          <div className='hero-content'>
-            <p className='hero-label'>
-              Développement Web · Cybersécurité
-            </p>
-            <h1 className='hero-title'>
-              Bonjour, moi c'est <span>Clara.</span>
-            </h1>
-            <p className='hero-description'>
-              Étudiante en deuxième année de Bachelor Développement Web, je souhaite me spécialiser en cybersécurité.
-            </p>
-            <a className='hero-button' href='#projects'>
-              Découvrir mes projets
-            </a>
-          </div>
+        <main>
+          <section className='hero' id='home'>
 
-        </section>
+            <div className='hero-content'>
+              <p className='hero-label'>
+                {profil?.titre || 'Développement Web · Cybersécurité'}
+              </p>
+              <h1 className='hero-title'>
+                Bonjour, moi c'est <span>{profil?.prenom || 'Clara'}.</span>
+              </h1>
+              <p className='hero-description'>
+                {profil?.accroche || 'Étudiante en deuxième année de Bachelor Développement Web, je souhaite me spécialiser en cybersécurité.'}
+              </p>
+              <a className='hero-button' href='#projects'>
+                Découvrir mes projets
+              </a>
+            </div>
+          </section>
 
-        <About />
-      </main>
+          {error && <p className='api-warning'>{error}</p>}
+
+          <About profil={profil} loading={loading} />
+        </main>
+      )}
     </>
   )
 }
