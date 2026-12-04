@@ -5,15 +5,18 @@ import './About.css';
 
 
 //Fonction : affiche section "A propos"
-//Paramètre : aucun 
+//Paramètre : profil (obj bdd) loading (booleen) 
 //Return : du JSX
-function About() {
+function About({ profil, loading }) {
     return (
         <section className='about' id='about'>
 
             <div className='about-title'>
                 <h2>A propos</h2>
                 <h3>Du développement Web à la cybersécurité</h3>
+                {!loading && profil?.bio && (
+                    <p className='about-bio'>{profil.bio}</p>
+                )}
             </div>
 
             <div className='about-timeline'>
@@ -86,7 +89,7 @@ function About() {
                         <h4>Stage en cybersécurité</h4>
                     </div>
 
-                    <p className='opportunity-date'>05 avril - 31 juillet 2027</p>
+                    <p className='opportunity-date'> {profil?.recherche_stage || '05 avril - 31 juillet 2027'}</p>
                     <p className='opportunity-description'>
                         Découvrir la cybersécurité en entreprise 
                         et apprendre aux côtés de professionnels.
@@ -112,7 +115,7 @@ function About() {
                         <h4>Alternance en cybersécurité</h4>
                     </div>
 
-                    <p className='opportunity-date'>12 mois · Septembre 2027</p>
+                    <p className='opportunity-date'>{profil?.recherche_alternance || '12 mois · Septembre 2027'}</p>
                     <p className='opportunity-description'>
                         Accompagner ma spécialisation en troisième
                         année, avec une poursuite possible en master.
@@ -124,6 +127,40 @@ function About() {
             <a className='about-contact-button' href='#contact'>
                 Me contacter
             </a>
+
+            {/* blank : ouvre dans new ongle (opti pour pas quitter portfolio // noopener noreferrer : protection contre attaque reverse tabnabbing */}
+            {profil?.cv_url && (
+                <a 
+                    className='about-other-link'
+                    href={profil.cv_url}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                >
+                    Télécharger mon CV
+                </a>
+            )}
+
+            {profil?.github_url && (
+                <a 
+                    className='about-other-link'
+                    href={profil.github_url}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                >
+                    Github
+                </a>
+            )}
+
+            {profil?.linkedin_url && (
+                <a 
+                    className='about-other-link'
+                    href={profil.linkedin_url}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                >
+                    LinkedIn
+                </a>
+            )}
         </section>
     )
 }
