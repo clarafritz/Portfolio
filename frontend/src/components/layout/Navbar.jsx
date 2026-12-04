@@ -44,7 +44,7 @@ function Navbar({ profil, isAdminView, onToggleView }) {
                         }
                     }}
                 >
-                    {profil?.prenom || 'Clara'}<span>.</span>
+                    {profil?.nom || 'Clara'}<span>.</span>
                 </a>
 
                 {/* bouton ouvre / ferme menu mobile */}

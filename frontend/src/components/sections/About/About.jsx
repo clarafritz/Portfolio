@@ -14,8 +14,8 @@ function About({ profil, loading }) {
             <div className='about-title'>
                 <h2>A propos</h2>
                 <h3>Du développement Web à la cybersécurité</h3>
-                {!loading && profil?.bio && (
-                    <p className='about-bio'>{profil.bio}</p>
+                {!loading && profil?.accroche && (
+                    <p className='about-bio'>{profil.accroche}</p>
                 )}
             </div>
 
@@ -68,6 +68,10 @@ function About({ profil, loading }) {
             <div className='opportunities-title'>
                 <span>Opportunités 2027</span>
                 <h3>Et si on travaillait ensemble ?</h3>
+
+                {!loading && profil?.disponibilite && (
+                    <p className='opportunities-subtitle'>{profil.disponibilite}</p>
+                )}
             </div>
 
             <div className='opportunities-cards'>
@@ -89,7 +93,7 @@ function About({ profil, loading }) {
                         <h4>Stage en cybersécurité</h4>
                     </div>
 
-                    <p className='opportunity-date'> {profil?.recherche_stage || '05 avril - 31 juillet 2027'}</p>
+                    <p className='opportunity-date'>05 avril - 31 juillet 2027</p>
                     <p className='opportunity-description'>
                         Découvrir la cybersécurité en entreprise 
                         et apprendre aux côtés de professionnels.
@@ -115,7 +119,7 @@ function About({ profil, loading }) {
                         <h4>Alternance en cybersécurité</h4>
                     </div>
 
-                    <p className='opportunity-date'>{profil?.recherche_alternance || '12 mois · Septembre 2027'}</p>
+                    <p className='opportunity-date'>12 mois · Septembre 2027</p>
                     <p className='opportunity-description'>
                         Accompagner ma spécialisation en troisième
                         année, avec une poursuite possible en master.
@@ -140,6 +144,17 @@ function About({ profil, loading }) {
                 </a>
             )}
 
+            {profil?.linkedin_url && (
+                <a 
+                    className='about-other-link'
+                    href={profil.linkedin_url}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                >
+                    LinkedIn
+                </a>
+            )}
+
             {profil?.github_url && (
                 <a 
                     className='about-other-link'
@@ -151,14 +166,25 @@ function About({ profil, loading }) {
                 </a>
             )}
 
-            {profil?.linkedin_url && (
+            {profil?.tryhackme_url && (
                 <a 
                     className='about-other-link'
-                    href={profil.linkedin_url}
+                    href={profil.tryhackme_url}
                     target='_blank'
                     rel='noopener noreferrer'
                 >
-                    LinkedIn
+                    TryHackMe
+                </a>
+            )}
+
+            {profil?.rootme_url && (
+                <a 
+                    className='about-other-link'
+                    href={profil.rootme_url}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                >
+                    Root-Me
                 </a>
             )}
         </section>
