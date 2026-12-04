@@ -1,15 +1,15 @@
 /* ----------------------------
 Navbar.jsx -> Barre navigation du portfolio 
 
-==> Affiche logo + lien nav 
+==> Affiche logo + lien nav + permet bascule en admin 
 ---------------------------- */
 import './Navbar.css'
 import { useState } from 'react' 
 
 //Fonction : affiche barre de navigation 
-//Paramètre : aucun
+//Paramètre : profil (objet bdd) isAdminView (booleen) onToggleView (fonction)
 //Return : du JSX (structure navbar) 
-function Navbar() {
+function Navbar({ profil, isAdminView, onToggleView }) {
     //State : indique si menu mobiile est ouvert / fermé
     const [isMenuOpen, setIsMenuOpen] = useState(false)
 
@@ -19,12 +19,32 @@ function Navbar() {
     function closeMenu() {
         setIsMenuOpen(false)
     }
+
+    //Fonction : bascule vue publique --> admin + ferme menu burger
+    // parametre : aucun
+    //return : aucun (MAJ state)
+    function handleViewSwitch() {
+        closeMenu()
+        if (onToggleView) {
+            onToggleView()
+        }
+    }
+
     return (
         <header className='navbar'>
 
             <nav className='navbar-content' aria-label='Navigation principale'>
-                <a className='navbar-logo' href='#home' onClick={closeMenu}>
-                    Clara<span>.</span>
+                <a 
+                    className='navbar-logo' 
+                    href='#home' 
+                    onClick={() => {
+                        closeMenu()
+                        if (isAdminView && onToggleView) {
+                            onToggleView()
+                        }
+                    }}
+                >
+                    {profil?.prenom || 'Clara'}<span>.</span>
                 </a>
 
                 {/* bouton ouvre / ferme menu mobile */}
@@ -40,13 +60,25 @@ function Navbar() {
                 </button>
 
                 <div id='navbar-links' className={`navbar-links ${isMenuOpen ? 'is-open' : ''}`}>
-                    <a href='#home' onClick={closeMenu}>Accueil</a>
-                    <a href='#about' onClick={closeMenu}>À propos</a>
-                    <a href='#experiences' onClick={closeMenu}>Expériences</a>
-                    <a href='#skills' onClick={closeMenu}>Compétences</a>
-                    <a href='#education' onClick={closeMenu}>Formation</a>
-                    <a href='#projects' onClick={closeMenu}>Projets</a>
-                    <a href='#contact' onClick={closeMenu}>Contact</a>
+                    {!isAdminView && (
+                        <>
+                            <a href="#home" onClick={closeMenu}>Accueil</a>
+                            <a href="#about" onClick={closeMenu}>A propos</a>
+                            <a href="#experiences" onClick={closeMenu}>Expériences</a>
+                            <a href="#skills" onClick={closeMenu}>Compétences</a>
+                            <a href="#education" onClick={closeMenu}>Formation</a>
+                            <a href="#projects" onClick={closeMenu}>Projets</a>
+                            <a href="#contact" onClick={closeMenu}>Contact</a>
+                        </>
+                    )}
+
+                    <button 
+                        type='button'
+                        className="navbar-admin-btn"
+                        onClick={handleViewSwitch}
+                    >
+                        {isAdminView ? 'Retour au portfolio' : 'Admin'}
+                    </button>
                 </div>
             </nav>
         </header>
