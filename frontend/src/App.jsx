@@ -9,6 +9,7 @@ import { fetchPortfolioData } from './services/api';
 import Navbar from './components/layout/Navbar';
 import About from './components/sections/About/About';
 import Experiences from './components/sections/Experiences/Experiences';
+import Competences from './components/sections/Competences/Competences';
 
 
 //Fonction : affiche le contenu principal du portfolio 
@@ -90,6 +91,7 @@ function App() {
 
           <About profil={profil} loading={loading} />
           <Experiences experiences={portfolioData.experiences} loading={loading} />
+          <Competences competences={portfolioData.competences} loading={loading} />
         </main>
       )}
     </>
