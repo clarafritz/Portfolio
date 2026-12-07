@@ -8,6 +8,8 @@ import { useState, useEffect } from 'react';
 import { fetchPortfolioData } from './services/api';
 import Navbar from './components/layout/Navbar';
 import About from './components/sections/About/About';
+import Experiences from './components/sections/Experiences/Experiences';
+
 
 //Fonction : affiche le contenu principal du portfolio 
 //Paramètre : aucun 
@@ -73,7 +75,7 @@ function App() {
                 {profil?.titre || 'Développement Web · Cybersécurité'}
               </p>
               <h1 className='hero-title'>
-                Bonjour, moi c'est <span>{profil?.prenom || 'Clara'}.</span>
+                Bonjour, moi c'est <span>{profil?.nom || 'Clara'}.</span>
               </h1>
               <p className='hero-description'>
                 {profil?.accroche || 'Étudiante en deuxième année de Bachelor Développement Web, je souhaite me spécialiser en cybersécurité.'}
@@ -87,6 +89,7 @@ function App() {
           {error && <p className='api-warning'>{error}</p>}
 
           <About profil={profil} loading={loading} />
+          <Experiences experiences={portfolioData.experiences} loading={loading} />
         </main>
       )}
     </>
