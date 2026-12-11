@@ -1,0 +1,28 @@
+/* ----------------------------
+Formation.css
+---------------------------- */
+.formation {
+    padding: 4rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.formation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.formation-card {
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.formation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
