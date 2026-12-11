@@ -60,25 +60,32 @@ function Navbar({ profil, isAdminView, onToggleView }) {
                 </button>
 
                 <div id='navbar-links' className={`navbar-links ${isMenuOpen ? 'is-open' : ''}`}>
-                    {!isAdminView && (
+                    {!isAdminView ? (
                         <>
-                            <a href="#home" onClick={closeMenu}>Accueil</a>
-                            <a href="#about" onClick={closeMenu}>A propos</a>
-                            <a href="#experiences" onClick={closeMenu}>Expériences</a>
-                            <a href="#skills" onClick={closeMenu}>Compétences</a>
+                            <a href="#about" onClick={closeMenu}>À propos</a>
                             <a href="#education" onClick={closeMenu}>Formation</a>
+                            <a href="#experiences" onClick={closeMenu}>Expériences</a>
                             <a href="#projects" onClick={closeMenu}>Projets</a>
-                            <a href="#contact" onClick={closeMenu}>Contact</a>
+                            <a href="#skills" onClick={closeMenu}>Compétences</a>
+                            <a 
+                                href="#contact" 
+                                className="navbar-contact-link"
+                                aria-label="Contact" 
+                                title="Contact"
+                                onClick={closeMenu}
+                            >
+                                ✉️
+                            </a>
                         </>
+                    ) : (
+                        <button 
+                            type='button'
+                            className="navbar-admin-btn"
+                            onClick={handleViewSwitch}
+                        >
+                            Retour au portfolio
+                        </button>
                     )}
-
-                    <button 
-                        type='button'
-                        className="navbar-admin-btn"
-                        onClick={handleViewSwitch}
-                    >
-                        {isAdminView ? 'Retour au portfolio' : 'Admin'}
-                    </button>
                 </div>
             </nav>
         </header>

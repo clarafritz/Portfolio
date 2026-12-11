@@ -86,6 +86,21 @@ Navbar.css -> Styles barre navigation
                 outline-offset: 4px;
             }
         }
+
+        .navbar-contact-link {
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+
+        .navbar-admin-btn {
+            @apply bg-terracotta text-cream;
+            border: none;
+            border-radius: 6px;
+            padding: 0.45rem 0.9rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
     }
 }
 
