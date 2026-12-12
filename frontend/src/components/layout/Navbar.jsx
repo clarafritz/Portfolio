@@ -66,6 +66,7 @@ function Navbar({ profil, isAdminView, onToggleView }) {
                             <a href="#education" onClick={closeMenu}>Formation</a>
                             <a href="#experiences" onClick={closeMenu}>Expériences</a>
                             <a href="#projects" onClick={closeMenu}>Projets</a>
+                            <a href="#certifications" onClick={closeMenu}>Certifications</a>
                             <a href="#skills" onClick={closeMenu}>Compétences</a>
                             <a 
                                 href="#contact" 

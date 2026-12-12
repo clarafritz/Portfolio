@@ -12,7 +12,7 @@ import Experiences from './components/sections/Experiences/Experiences';
 import Competences from './components/sections/Competences/Competences';
 import Formations from './components/sections/Formations/Formations';
 import Projets from './components/sections/Projets/Projets';
-
+import Certifications from './components/sections/Certifications/Certifications';
 
 
 //Fonction : affiche le contenu principal du portfolio 
@@ -94,8 +94,9 @@ function App() {
 
           <About profil={profil} loading={loading} />
           <Formations experiences={portfolioData.experiences} loading={loading} />
-          <Projets projets={portfolioData.projets} loading={loading} />
           <Experiences experiences={portfolioData.experiences} loading={loading} />
+          <Projets projets={portfolioData.projets} loading={loading} />
+          <Certifications certifications={portfolioData.certifications} loading={loading} />
           <Competences competences={portfolioData.competences} loading={loading} />
         </main>
       )}
