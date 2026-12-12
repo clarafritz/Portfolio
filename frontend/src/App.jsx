@@ -11,6 +11,8 @@ import About from './components/sections/About/About';
 import Experiences from './components/sections/Experiences/Experiences';
 import Competences from './components/sections/Competences/Competences';
 import Formations from './components/sections/Formations/Formations';
+import Projets from './components/sections/Projets/Projets';
+
 
 
 //Fonction : affiche le contenu principal du portfolio 
@@ -91,9 +93,10 @@ function App() {
           {error && <p className='api-warning'>{error}</p>}
 
           <About profil={profil} loading={loading} />
+          <Formations experiences={portfolioData.experiences} loading={loading} />
+          <Projets projets={portfolioData.projets} loading={loading} />
           <Experiences experiences={portfolioData.experiences} loading={loading} />
           <Competences competences={portfolioData.competences} loading={loading} />
-          <Formations experiences={portfolioData.experiences} loading={loading} />
         </main>
       )}
     </>
