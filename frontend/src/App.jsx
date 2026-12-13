@@ -7,6 +7,7 @@ import './App.css'
 import { useState, useEffect } from 'react';
 import { fetchPortfolioData } from './services/api';
 import Navbar from './components/layout/Navbar';
+import Footer from './components/layout/Footer';
 import About from './components/sections/About/About';
 import Experiences from './components/sections/Experiences/Experiences';
 import Competences from './components/sections/Competences/Competences';
@@ -51,6 +52,17 @@ function App() {
   useEffect(() => {
     loadPortfolioData();
   }, []);
+
+  // ouvre vu admin discrement -> pas de btn portfolio
+  // hashchange permet de ne pas reload la page au changement vue
+  useEffect(() => {
+    const handleHashChange = () => {
+      setIsAdminView(window.location.hash === '#admin');
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
   const profil = portfolioData.profil;
 
 
@@ -102,6 +114,8 @@ function App() {
           <Contact profil={profil} />
         </main>
       )}
+
+      <Footer profil={profil} />
     </>
   )
 }
