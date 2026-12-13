@@ -7,6 +7,7 @@ import './Admin.css';
 import { useState } from 'react';
 import { loginAdmin } from '../../services/api';
 import AdminMessages from './AdminMessages';
+import AdminProfil from './AdminProfil';
 
 
 // Fonction : affiche la page de connexion OU dashboard admin (depend session JWT)
@@ -134,6 +135,13 @@ function Admin({ portfolioData, onRefresh, onClose }) {
           >
             Messages {unreadCount > 0 && <span className="badge">{unreadCount}</span>}
           </button>
+          <button
+            type="button"
+            className={activeTab === 'profil' ? 'active' : ''}
+            onClick={() => setActiveTab('profil')}
+          >
+            Profil
+          </button>
         </nav>
 
         {activeTab === 'messages' && (
@@ -141,6 +149,13 @@ function Admin({ portfolioData, onRefresh, onClose }) {
             onFeedback={showFeedback}
             onUnauthorized={handleLogout}
             onCountChange={setUnreadCount}
+          />
+        )}
+        {activeTab === 'profil' && (
+          <AdminProfil
+            profil={portfolioData.profil}
+            onRefresh={onRefresh}
+            onFeedback={showFeedback}
           />
         )}
       </div>
