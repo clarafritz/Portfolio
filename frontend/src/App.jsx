@@ -15,6 +15,7 @@ import Formations from './components/sections/Formations/Formations';
 import Projets from './components/sections/Projets/Projets';
 import Certifications from './components/sections/Certifications/Certifications';
 import Contact from './components/sections/Contact/Contact';
+import Admin from './components/admin/Admin';
 
 
 //Fonction : affiche le contenu principal du portfolio 
@@ -66,22 +67,25 @@ function App() {
   const profil = portfolioData.profil;
 
 
-
+  const handleCloseAdmin = () => {
+    window.history.replaceState(null, '', window.location.pathname);
+    setIsAdminView(false);
+  };
 
   return (
     <> 
       <Navbar 
         profil={profil}
         isAdminView={isAdminView}
-        onToggleView={() => setIsAdminView(!isAdminView)}
+        onToggleView={handleCloseAdmin}
       />
 
       {isAdminView ? (
-        <main className='admin-content'>
-          <h1>Bienvenue dans l'espace Admin</h1>
-          <p>En cours</p>
-          <button type='button' onClick={() => setIsAdminView(false)}>Retour au portfolio</button>
-        </main>
+        <Admin
+          portfolioData={portfolioData}
+          onRefresh={loadPortfolioData}
+          onClose={handleCloseAdmin}
+        />
       ) : (
 
         <main>
