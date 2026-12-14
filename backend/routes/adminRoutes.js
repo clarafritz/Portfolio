@@ -62,26 +62,53 @@ router.put('/profil/:id', verifyAdmin, async (req, res) => {
 
 /* PROJETS : ajout, modif, suppr */
 router.post('/projets', verifyAdmin, async (req, res) => {
-  const { titre, categorie, statut, resume_court, description, ameliorations_v2, technologies, lien_demo, lien_github, image_url } = req.body;
+  const { titre, categorie, statut, resume, description, ameliorations, technologies, lien_demo, lien_github, images } = req.body;
   try {
     const [result] = await db.query(
-      `INSERT INTO projets (titre, categorie, statut, resume_court, description, ameliorations_v2, technologies, lien_demo, lien_github, image_url)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [titre, categorie, statut || 'En ligne', resume_court, description, ameliorations_v2 || '', technologies, lien_demo || '', lien_github || '', image_url || '']
+      `INSERT INTO projets (titre, categorie, statut, resume, description, ameliorations, technologies, lien_demo, lien_github)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [titre, categorie, statut || 'En ligne', resume, description, ameliorations || '', technologies, lien_demo || '', lien_github || '']
     );
+
+    //ajout : si IMG -> inserer 1 par 1 avec ordre 
+    if (images && images.length > 0) {
+      for (let i = 0; i < images.length; i++) {
+        if (images[i].trim() !== '') {
+          await db.query(
+            'INSERT INTO projet_images (projet_id, image, ordre) VALUES (?, ?, ?)',
+            [result.insertId, images[i].trim(), i + 1]
+          );
+        }
+      }
+    }
+
     res.status(201).json({ id: result.insertId, message: 'Projet ajouté.' });
   } catch (err) {
     res.status(500).json({ message: 'Erreur ajout projet.' });
   }
 });
 
+
 router.put('/projets/:id', verifyAdmin, async (req, res) => {
-  const { titre, categorie, statut, resume_court, description, ameliorations_v2, technologies, lien_demo, lien_github, image_url } = req.body;
+  const { titre, categorie, statut, resume, description, ameliorations, technologies, lien_demo, lien_github, images } = req.body;  
   try {
     await db.query(
-      `UPDATE projets SET titre=?, categorie=?, statut=?, resume_court=?, description=?, ameliorations_v2=?, technologies=?, lien_demo=?, lien_github=?, image_url=? WHERE id=?`,
-      [titre, categorie, statut, resume_court, description, ameliorations_v2, technologies, lien_demo, lien_github, image_url, req.params.id]
+      `UPDATE projets SET titre=?, categorie=?, statut=?, resume=?, description=?, ameliorations=?, technologies=?, lien_demo=?, lien_github=? WHERE id=?`,
+      [titre, categorie, statut, resume, description, ameliorations, technologies, lien_demo, lien_github, req.params.id]
     );
+    //ajout MAJ liste img 
+    if (images) {
+      await db.query('DELETE FROM projet_images WHERE projet_id = ?', [req.params.id]);
+      for (let i = 0; i < images.length; i++) {
+        if (images[i].trim() !== '') {
+          await db.query(
+            'INSERT INTO projet_images (projet_id, image, ordre) VALUES (?, ?, ?)',
+            [req.params.id, images[i].trim(), i + 1]
+          );
+        }
+      }
+    }
+
     res.json({ message: 'Projet modifié.' });
   } catch (err) {
     res.status(500).json({ message: 'Erreur modification projet.' });
@@ -98,12 +125,55 @@ router.delete('/projets/:id', verifyAdmin, async (req, res) => {
 });
 
 
+/* ------------------ */
+/* AJOUT : parcours (xp & ecoles) : edition */
+router.post('/experiences', verifyAdmin, async (req, res) => {
+  const { type, intitule, organisation, periode, description, logo } = req.body;
+  try {
+    const [result] = await db.query(
+      'INSERT INTO experiences (type, intitule, organisation, periode, description, logo) VALUES (?, ?, ?, ?, ?, ?)',
+      [type, intitule, organisation, periode, description, logo || '']
+    );
+    res.status(201).json({ id: result.insertId, message: 'Élément du parcours ajouté.' });
+  } catch (err) {
+    res.status(500).json({ message: 'Erreur ajout parcours.' });
+  }
+});
+
+router.put('/experiences/:id', verifyAdmin, async (req, res) => {
+  //MAJ formation xp existante
+  const { type, intitule, organisation, periode, description, logo } = req.body;
+  try {
+    await db.query(
+      'UPDATE experiences SET type=?, intitule=?, organisation=?, periode=?, description=?, logo=? WHERE id=?',
+      [type, intitule, organisation, periode, description, logo || '', req.params.id]
+    );
+    res.json({ message: 'Élément du parcours modifié.' });
+  } catch (err) {
+    res.status(500).json({ message: 'Erreur modification parcours.' });
+  }
+});
+
+router.delete('/experiences/:id', verifyAdmin, async (req, res) => {
+  try {
+    await db.query('DELETE FROM experiences WHERE id = ?', [req.params.id]);
+    res.json({ message: 'Élément du parcours supprimé.' });
+  } catch (err) {
+    res.status(500).json({ message: 'Erreur suppression parcours.' });
+  }
+});
+
+
 /* ------------------ */ 
 /* COMPÉTENCES : ajout, modif, suppr */
 router.post('/competences', verifyAdmin, async (req, res) => {
-  const { nom, categorie, niveau } = req.body;
+  const { nom, categorie, niveau, logo } = req.body;
   try {
-    const [result] = await db.query('INSERT INTO competences (nom, categorie, niveau) VALUES (?, ?, ?)', [nom, categorie, niveau || '']);
+    //ajout : colonne logo
+    const [result] = await db.query(
+      'INSERT INTO competences (nom, categorie, niveau, logo) VALUES (?, ?, ?, ?)',
+      [nom, categorie, niveau || '', logo || '']
+    );
     res.status(201).json({ id: result.insertId, message: 'Compétence ajoutée.' });
   } catch (err) {
     res.status(500).json({ message: 'Erreur ajout compétence.' });
@@ -111,9 +181,13 @@ router.post('/competences', verifyAdmin, async (req, res) => {
 });
 
 router.put('/competences/:id', verifyAdmin, async (req, res) => {
-  const { nom, categorie, niveau } = req.body;
+  const { nom, categorie, niveau, logo } = req.body;
   try {
-    await db.query('UPDATE competences SET nom=?, categorie=?, niveau=? WHERE id=?', [nom, categorie, niveau, req.params.id]);
+    //ajout : colonne logo
+    await db.query(
+      'UPDATE competences SET nom=?, categorie=?, niveau=?, logo=? WHERE id=?',
+      [nom, categorie, niveau, logo || '', req.params.id]
+    );
     res.json({ message: 'Compétence modifiée.' });
   } catch (err) {
     res.status(500).json({ message: 'Erreur modification compétence.' });
@@ -133,12 +207,25 @@ router.delete('/competences/:id', verifyAdmin, async (req, res) => {
 /* ------------------ */ 
 /* CERTIF : ajout, modif, suppr */
 router.post('/certifications', verifyAdmin, async (req, res) => {
-  const { type, titre, organisme, statut, description, lien, lien_writeups, image_url } = req.body;
+  const { type, titre, organisme, statut, description, lien, images } = req.body;
   try {
     const [result] = await db.query(
-      'INSERT INTO certifications (type, titre, organisme, statut, description, lien, lien_writeups, image_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-      [type, titre, organisme, statut, description || '', lien || '', lien_writeups || '', image_url || '']
+      'INSERT INTO certifications (type, titre, organisme, statut, description, lien) VALUES (?, ?, ?, ?, ?, ?)',
+      [type, titre, organisme, statut, description || '', lien || '']
     );
+
+    //ajout pour img
+    if (images && images.length > 0) {
+      for (let i = 0; i < images.length; i++) {
+        if (images[i].trim() !== '') {
+          await db.query(
+            'INSERT INTO certification_images (certification_id, image, ordre) VALUES (?, ?, ?)',
+            [result.insertId, images[i].trim(), i + 1]
+          );
+        }
+      }
+    }
+
     res.status(201).json({ id: result.insertId, message: 'Élément ajouté.' });
   } catch (err) {
     res.status(500).json({ message: 'Erreur ajout certification.' });
@@ -146,12 +233,26 @@ router.post('/certifications', verifyAdmin, async (req, res) => {
 });
 
 router.put('/certifications/:id', verifyAdmin, async (req, res) => {
-  const { type, titre, organisme, statut, description, lien, lien_writeups, image_url } = req.body;
+  const { type, titre, organisme, statut, description, lien, images } = req.body;
   try {
     await db.query(
-      'UPDATE certifications SET type=?, titre=?, organisme=?, statut=?, description=?, lien=?, lien_writeups=?, image_url=? WHERE id=?',
-      [type, titre, organisme, statut, description, lien, lien_writeups, image_url, req.params.id]
+      'UPDATE certifications SET type=?, titre=?, organisme=?, statut=?, description=?, lien=? WHERE id=?',
+      [type, titre, organisme, statut, description, lien || '', req.params.id]
     );
+
+    //ajout maj liste img certif
+    if (images) {
+      await db.query('DELETE FROM certification_images WHERE certification_id = ?', [req.params.id]);
+      for (let i = 0; i < images.length; i++) {
+        if (images[i].trim() !== '') {
+          await db.query(
+            'INSERT INTO certification_images (certification_id, image, ordre) VALUES (?, ?, ?)',
+            [req.params.id, images[i].trim(), i + 1]
+          );
+        }
+      }
+    }
+
     res.json({ message: 'Certification/CTF mis à jour.' });
   } catch (err) {
     res.status(500).json({ message: 'Erreur modification certification.' });

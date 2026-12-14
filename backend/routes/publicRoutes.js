@@ -18,6 +18,16 @@ router.get('/portfolio', async (req, res) => {
     const [competences] = await db.query('SELECT * FROM competences ORDER BY id ASC');
     const [experiences] = await db.query('SELECT * FROM experiences ORDER BY id ASC');
     const [certifications] = await db.query('SELECT * FROM certifications ORDER BY id ASC');
+    //ajout img separe : 1 principale -> suite carrousel
+    const [projetImages] = await db.query("SELECT * FROM projet_images ORDER BY ordre ASC, id ASC")
+    const [certificationImages] = await db.query('SELECT * FROM certification_images ORDER BY ordre ASC, id ASC');
+
+    for (let i = 0; i < projets.length; i++) {
+      projets[i].images = projetImages.filter((img) => img.projet_id === projets[i].id);
+    }
+    for (let i = 0; i < certifications.length; i++) {
+      certifications[i].images = certificationImages.filter((img) => img.certification_id === certifications[i].id);
+    }
 
     res.json({
       profil: profil[0] || null,

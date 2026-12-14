@@ -1,7 +1,7 @@
 CREATE DATABASE IF NOT EXISTS portfolio_clara CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE portfolio_clara;
 
-DROP TABLE IF EXISTS messages, certifications, experiences, competences, projets, profil, users;
+DROP TABLE IF EXISTS certification_images, projet_images, messages, certifications, experiences, competences, projets, profil, users;
 
 # 1) table admin 
 CREATE TABLE users (
@@ -27,42 +27,51 @@ CREATE TABLE profil (
     cv_url TEXT
 );
 
-#3) table projets + infos techniques
+# 3) table projets + infos techniques (MODIF : "resume" au lieu de "resume_court", retrait de "image_url")
 CREATE TABLE projets (
     id INT AUTO_INCREMENT PRIMARY KEY,
     titre VARCHAR(100) NOT NULL,
     categorie ENUM('cyber', 'fullstack') NOT NULL,
     statut VARCHAR(30) NOT NULL DEFAULT 'En ligne',
-    resume_court VARCHAR(255) NOT NULL,
+    resume VARCHAR(255) NOT NULL,
     description TEXT NOT NULL,
-    ameliorations_v2 TEXT,
+    ameliorations TEXT,
     technologies VARCHAR(255) NOT NULL,
     lien_demo TEXT,
     lien_github TEXT,
-    image_url TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-# 4) table competences + niveau de pratique
+# 4) table images liés projets (id1 : main, 2+ carrousel) 
+CREATE TABLE projet_images (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    projet_id INT NOT NULL,
+    image TEXT NOT NULL,
+    ordre INT NOT NULL DEFAULT 1,
+    FOREIGN KEY (projet_id) REFERENCES projets(id) ON DELETE CASCADE
+);
+
+# 4) table competences + niveau de pratique (MODIF : ajout de "logo")
 CREATE TABLE competences (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
     categorie VARCHAR(50) NOT NULL,
-    niveau VARCHAR(50)
+    niveau VARCHAR(50),
+    logo TEXT
 );
 
-# 5) parcours & experiences professionnelles
+# 5) parcours & experiences professionnelles (MODIF : "intitule" au lieu de "poste_ou_diplome", "logo" au lieu de "logo_url")
 CREATE TABLE experiences (
     id INT AUTO_INCREMENT PRIMARY KEY,
     type ENUM('experience', 'formation') NOT NULL,
-    poste_ou_diplome VARCHAR(150) NOT NULL,
+    intitule VARCHAR(150) NOT NULL,
     organisation VARCHAR(150) NOT NULL,
     periode VARCHAR(100) NOT NULL,
     description TEXT NOT NULL,
-    logo_url TEXT
+    logo TEXT
 );
 
-# 6) table certif & pratique CTF 
+# 6) table certif & pratique CTF (MODIF : retrait de "lien_writeups" et "image_url")
 CREATE TABLE certifications (
     id INT AUTO_INCREMENT PRIMARY KEY,
     type ENUM('ctf', 'certif') NOT NULL,
@@ -70,12 +79,19 @@ CREATE TABLE certifications (
     organisme VARCHAR(100) NOT NULL,
     statut VARCHAR(150) NOT NULL,
     description TEXT,
-    lien TEXT,
-    lien_writeups TEXT,
-    image_url TEXT
+    lien TEXT
 );
 
-# 7) table contact (form)
+# 7) table images : lie aux certifs (id1 : main img // 2+ : carrousel) 
+CREATE TABLE certification_images (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    certification_id INT NOT NULL,
+    image TEXT NOT NULL,
+    ordre INT NOT NULL DEFAULT 1,
+    FOREIGN KEY (certification_id) REFERENCES certifications(id) ON DELETE CASCADE
+);
+
+# 8) table contact (form)
 CREATE TABLE messages (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
@@ -102,11 +118,11 @@ VALUES (
     '/CV_Clara_Fritz.pdf'
 );
 
-INSERT INTO projets (titre, categorie, statut, resume_court, description, ameliorations_v2, technologies, lien_demo, lien_github) VALUES
-('CryptoLab V1', 'cyber', 'En ligne', 'Laboratoire web de chiffrement César, analyse fréquentielle et attaque par force brute.', 'Application web interactive dédiée à la cryptanalyse classique. Permet de chiffrer/déchiffrer un message, de visualiser la distribution fréquentielle des lettres et de casser automatiquement un texte chiffré grâce à un double algorithme (lexique français de 30 000 mots + écart statistique).', 'V2 : Ajout du chiffrement polyalphabétique de Vigenère (indice de coïncidence / Kasiski) et du masque binaire XOR.', 'Python, Flask, Cryptanalyse, Tests Unitaires, HTML/CSS/JS', 'https://clarafritz.pythonanywhere.com', 'https://github.com/clarafritz/CryptoLab'),
-('Bloom V1', 'fullstack', 'En ligne', 'Application web fullstack combinant calendrier interactif et gestionnaire de tâches.', 'Outil de productivité conçu pour centraliser l''organisation quotidienne : création, filtrage et suivi des tâches intégrés directement à une vue calendrier dynamique.', 'V2 : Remplacement du stockage local par une base de données complète et ajout d''un système d''authentification multi-utilisateurs.', 'React, JavaScript, Tailwind CSS', 'https://todolist-bloom.vercel.app', 'https://github.com/clarafritz/Todolist'),
-('Portfolio Cyber & Fullstack', 'fullstack', 'En cours', 'Portfolio professionnel administrable avec API REST sécurisée et base de données MySQL.', 'Conception et développement d''une application fullstack complète permettant de présenter mes projets cyber et web, mes statistiques CTF et mon parcours, pilotée par un back-office sécurisé (JWT + bcrypt).', 'V2 : Ajout d''un flux RSS d''actualités cyber et d''un export automatique des statistiques CTF.', 'React, Vite, Tailwind CSS, Node.js, Express, MySQL', '', 'https://github.com/clarafritz/Portfolio'),
-('Calculateur IPv4 CLI', 'cyber', 'Prochainement', 'Outil terminal en Python automatisant les calculs d''adressage IPv4 et le découpage en sous-réseaux.', 'Script d''administration réseau permettant de valider une adresse IP/CIDR, convertir les masques en binaire/décimal, calculer l''adresse réseau, le broadcast, la plage d''hôtes utilisables et identifier la classe/portée RFC 1918.', 'V2 : Découpage VLSM multi-sous-réseaux et export du plan d''adressage en JSON/CSV.', 'Python, Réseaux TCP/IP, CIDR, CLI', '', 'https://github.com/clarafritz');
+INSERT INTO projets (titre, categorie, statut, resume, description, ameliorations, technologies, lien_demo, lien_github) VALUES
+('CryptoLab V1', 'cyber', 'En ligne', 'Laboratoire web de chiffrement César, analyse fréquentielle et attaque par force brute.', 'Application web interactive dédiée à la cryptanalyse classique. Permet de chiffrer/déchiffrer un message, de visualiser la distribution fréquentielle des lettres et de casser automatiquement un texte chiffré grâce à un double algorithme (lexique français de 30 000 mots + écart statistique).', 'Améliorations : Ajout du chiffrement polyalphabétique de Vigenère (indice de coïncidence / Kasiski) et du masque binaire XOR.', 'Python, Flask, Cryptanalyse, Tests Unitaires, HTML/CSS/JS', 'https://clarafritz.pythonanywhere.com', 'https://github.com/clarafritz/CryptoLab'),
+('Bloom V1', 'fullstack', 'En ligne', 'Application web fullstack combinant calendrier interactif et gestionnaire de tâches.', 'Outil de productivité conçu pour centraliser l''organisation quotidienne : création, filtrage et suivi des tâches intégrés directement à une vue calendrier dynamique.', 'Améliorations : Remplacement du stockage local par une base de données complète et ajout d''un système d''authentification multi-utilisateurs.', 'React, JavaScript, Tailwind CSS', 'https://todolist-bloom.vercel.app', 'https://github.com/clarafritz/Todolist'),
+('Portfolio Cyber & Fullstack', 'fullstack', 'En cours', 'Portfolio professionnel administrable avec API REST sécurisée et base de données MySQL.', 'Conception et développement d''une application fullstack complète permettant de présenter mes projets cyber et web, mes statistiques CTF et mon parcours, pilotée par un back-office sécurisé (JWT + bcrypt).', 'Améliorations : Ajout d''un flux RSS d''actualités cyber et d''un export automatique des statistiques CTF.', 'React, Vite, Tailwind CSS, Node.js, Express, MySQL', '', 'https://github.com/clarafritz/Portfolio'),
+('Calculateur IPv4 CLI', 'cyber', 'Prochainement', 'Outil terminal en Python automatisant les calculs d''adressage IPv4 et le découpage en sous-réseaux.', 'Script d''administration réseau permettant de valider une adresse IP/CIDR, convertir les masques en binaire/décimal, calculer l''adresse réseau, le broadcast, la plage d''hôtes utilisables et identifier la classe/portée RFC 1918.', 'Améliorations : Découpage VLSM multi-sous-réseaux et export du plan d''adressage en JSON/CSV.', 'Python, Réseaux TCP/IP, CIDR, CLI', '', 'https://github.com/clarafritz');
 
 INSERT INTO competences (nom, categorie, niveau) VALUES
 ('OWASP Top 10 & Sécurité Web', 'Cybersécurité & Réseau', 'Pratique régulière'),
@@ -124,15 +140,15 @@ INSERT INTO competences (nom, categorie, niveau) VALUES
 ('Rédaction de Writeups & Documentation', 'Outils & Transversal', 'Pratique régulière'),
 ('Anglais Technique (Niveau B1)', 'Outils & Transversal', 'Opérationnel');
 
-INSERT INTO experiences (type, poste_ou_diplome, organisation, periode, description) VALUES
+INSERT INTO experiences (type, intitule, organisation, periode, description) VALUES
 ('formation', 'Bachelor 3 — Cybersécurité & Ethical Hacking (Admise)', 'EFREI Paris', 'Septembre 2027 – 2028', 'Spécialisation en sécurité offensive et défensive, sécurité des réseaux et des systèmes. Rythme alternance : 1 à 2 semaines d''école / 2 semaines en entreprise, puis temps plein dès avril 2028.'),
 ('formation', 'Bachelor Développement Web Fullstack', '3W Academy — Paris', '2025 – 2027', 'Conception d''architectures web modernes (React, Node.js, PHP), modélisation de bases de données relationnelles (Merise/UML) et déploiement.'),
 ('formation', 'Baccalauréat Général — Mention Bien (Spécialité NSI)', 'Institution Saint-Dominique — Neuilly-sur-Seine', '2022 – 2025', 'Numérique et Sciences Informatiques, algorithmique et structures de données.'),
 ('experience', 'Développeuse & Webmarketeuse (Stage)', 'Complianz System', 'Juin – Juillet 2026', 'Développement d''une landing page responsive, optimisation des performances web et du SEO technique, gestion et requêtage de bases de données, campagnes d''emailing.'),
 ('experience', 'Support Informatique & Maintenance (Stage)', 'Institution Saint-Dominique', 'Juillet 2022', 'Diagnostic matériel et logiciel, maintenance du parc informatique, déploiement et configuration de postes Windows.');
 
-INSERT INTO certifications (type, titre, organisme, statut, description, lien, lien_writeups) VALUES
-('ctf', 'TryHackMe — Top 6 % Mondial (Niveau 0x8)', 'TryHackMe', 'Pre-Security validé • Cyber Security 101 (72 %)', 'Pratique quotidienne offensive & défensive (réseau, Linux, analyse de trames, exploitation web). Prochains parcours : SOC Level 1 & Jr Penetration Tester.', 'https://tryhackme.com/p/clarafritz', 'https://github.com/clarafritz'),
-('ctf', 'Root-Me — 360 points (31 challenges validés)', 'Root-Me', 'Web-Client, Web-Serveur, Réseau & Cryptanalyse', 'Résolution de challenges pratiques (HTTP, obfuscation JS, verb tampering, analyse réseau).', 'https://www.root-me.org/clarafritz', ''),
-('certif', 'AI Cybersecurity and Governance', 'Columbia University (Columbia+)', 'En cours — Module 1/6', 'Programme universitaire dédié à la sécurisation des systèmes d''intelligence artificielle, à la gestion des risques cyber et à la gouvernance des données.', '', ''),
-('certif', 'Atelier RGPD (Modules 1 à 4)', 'CNIL', 'Certificat validé', 'Maîtrise du cadre réglementaire européen sur la protection des données personnelles, la sécurité des traitements et la conformité.', '', '');
+INSERT INTO certifications (type, titre, organisme, statut, description, lien) VALUES
+('ctf', 'TryHackMe — Top 6 % Mondial (Niveau 0x8)', 'TryHackMe', 'Pre-Security validé • Cyber Security 101 (72 %)', 'Pratique quotidienne offensive & défensive (réseau, Linux, analyse de trames, exploitation web). Prochains parcours : SOC Level 1 & Jr Penetration Tester.', 'https://github.com/clarafritz'),
+('ctf', 'Root-Me — 360 points (31 challenges validés)', 'Root-Me', 'Web-Client, Web-Serveur, Réseau & Cryptanalyse', 'Résolution de challenges pratiques (HTTP, obfuscation JS, verb tampering, analyse réseau).', ''),
+('certif', 'AI Cybersecurity and Governance', 'Columbia University (Columbia+)', 'En cours — Module 1/6', 'Programme universitaire dédié à la sécurisation des systèmes d''intelligence artificielle, à la gestion des risques cyber et à la gouvernance des données.', ''),
+('certif', 'Atelier RGPD (Modules 1 à 4)', 'CNIL', 'Certificat validé', 'Maîtrise du cadre réglementaire européen sur la protection des données personnelles, la sécurité des traitements et la conformité.', '');
