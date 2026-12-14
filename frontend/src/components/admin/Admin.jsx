@@ -8,6 +8,8 @@ import { useState } from 'react';
 import { loginAdmin } from '../../services/api';
 import AdminMessages from './AdminMessages';
 import AdminProfil from './AdminProfil';
+import AdminEdition from './AdminEdition';
+
 
 
 // Fonction : affiche la page de connexion OU dashboard admin (depend session JWT)
@@ -142,6 +144,34 @@ function Admin({ portfolioData, onRefresh, onClose }) {
           >
             Profil
           </button>
+          <button
+            type="button"
+            className={activeTab === 'projets' ? 'active' : ''}
+            onClick={() => setActiveTab('projets')}
+          >
+            Projets
+          </button>
+          <button
+            type="button"
+            className={activeTab === 'experiences' ? 'active' : ''}
+            onClick={() => setActiveTab('experiences')}
+          >
+            Parcours
+          </button>
+          <button
+            type="button"
+            className={activeTab === 'certifications' ? 'active' : ''}
+            onClick={() => setActiveTab('certifications')}
+          >
+            Certifications
+          </button>
+          <button
+            type="button"
+            className={activeTab === 'competences' ? 'active' : ''}
+            onClick={() => setActiveTab('competences')}
+          >
+            Compétences
+          </button>
         </nav>
 
         {activeTab === 'messages' && (
@@ -154,6 +184,14 @@ function Admin({ portfolioData, onRefresh, onClose }) {
         {activeTab === 'profil' && (
           <AdminProfil
             profil={portfolioData.profil}
+            onRefresh={onRefresh}
+            onFeedback={showFeedback}
+          />
+        )}
+        {['projets', 'experiences', 'certifications', 'competences'].includes(activeTab) && (
+          <AdminEdition
+            resource={activeTab}
+            items={portfolioData[activeTab]}
             onRefresh={onRefresh}
             onFeedback={showFeedback}
           />
