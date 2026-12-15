@@ -102,13 +102,12 @@ CREATE TABLE messages (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-
 INSERT INTO profil (nom, titre, accroche, disponibilite, email, ville, linkedin_url, github_url, tryhackme_url, rootme_url, cv_url)
 VALUES (
     'Clara Fritz',
     'Admise Bachelor 3 Cybersécurité & Ethical Hacking — EFREI Paris',
-    'Développeuse Fullstack de formation (Bachelor 2), je me spécialise en cybersécurité offensive et défensive avant d''intégrer l''EFREI Paris en septembre 2027.',
-    'Recherche stage de 4 mois (5 avril – 31 juillet 2027) suivi d''une alternance de 12 mois (dès septembre 2027) en cybersécurité, idéalement dans la même entreprise.',
+    'Comprendre comment une application est construite pour mieux en appréhender les failles et la sécuriser. Actuellement en Bachelor Développement Fullstack, je suis admise en Bachelor 3 Cybersécurité & Ethical Hacking à l''EFREI Paris pour septembre 2027. Je recherche un stage de 4 mois (avril – juillet 2027) idéalement en cybersécurité, suivi d''une alternance de 12 mois dès septembre 2027 en cybersécurité (prolongeable 24 mois en Mastère).',
+    'RECHERCHE STAGE (AVRIL – JUILLET 2027) & ALTERNANCE (SEPT. 2027) • CYBERSÉCURITÉ',
     'clara.fritz@3wa.io',
     'Levallois-Perret / Paris',
     'https://www.linkedin.com/in/clarafritz',
