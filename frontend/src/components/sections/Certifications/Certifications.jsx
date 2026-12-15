@@ -28,10 +28,17 @@ function getStatutClass(statut) {
 // Return : JSX
 function Certifications({ certifications = [], loading = false }) {
     const [selectedCertif, setSelectedCertif] = useState(null)
+    const [imageIndex, setImageIndex] = useState(0)
+
+    const ouvrirModale = (item) => {
+        setSelectedCertif(item)
+        setImageIndex(0)
+    }
+
     useEffect(() => {
         if (!selectedCertif) return
 
-        // Fonction : ferme modale si ESC pressé (comme projet)
+        // Fonction : ferme modale si ESC pressé
         function handleKeyDown(e) {
             if (e.key === 'Escape') {
                 setSelectedCertif(null)
@@ -47,6 +54,25 @@ function Certifications({ certifications = [], loading = false }) {
         }
     }, [selectedCertif])
 
+    //ajout : img selectionnée (certif)
+    const modalImages = selectedCertif && selectedCertif.images ? selectedCertif.images : []
+
+    const imagePrecedente = () => {
+        if (imageIndex === 0) {
+            setImageIndex(modalImages.length - 1)
+        } else {
+            setImageIndex(imageIndex - 1)
+        }
+    }
+
+    const imageSuivante = () => {
+        if (imageIndex === modalImages.length - 1) {
+            setImageIndex(0)
+        } else {
+            setImageIndex(imageIndex + 1)
+        }
+    }
+
     return (
         <section id='certifications' className='certifs-section'>
             <div className='certifs-container'>
@@ -60,59 +86,63 @@ function Certifications({ certifications = [], loading = false }) {
                     <p className='certifs-empty'>Aucune certification renseignée pour le moment.</p>
                 ) : (
                     <div className='certifs-list'>
-                        {certifications.map((item) => (
-                            <article
-                                key={item.id}
-                                className='certif-row'
-                                role='button'
-                                tabIndex={0}
-                                aria-label={`Consulter ${item.titre}`}
-                                onClick={() => setSelectedCertif(item)}
-                                onKeyDown={(e) => {
-                                    if (e.key === 'Enter' || e.key === ' ') {
-                                        e.preventDefault()
-                                        setSelectedCertif(item)
-                                    }
-                                }}
-                            >
-                                {/* minia certif */}
-                                <div className='certif-thumb'>
-                                    {item.image_url ? (
-                                        <img src={item.image_url} alt={item.titre} loading='lazy' />
-                                    ) : (
-                                        <span aria-hidden='true'>
-                                            {(item.organisme || item.titre || 'C').slice(0, 2).toUpperCase()}
-                                        </span>
-                                    )}
-                                </div>
+                        {certifications.map((item) => {
+                            const imagePrincipale = item.images && item.images.length > 0 ? item.images[0].image : ''
 
-                                <div className='certif-info'>
-                                    <h3 className='certif-name'>{item.titre}</h3>
-
-                                    <div className='certif-subline'>
-                                        {item.type && (
-                                            <span className={`certif-badge-type is-${item.type}`}>
-                                                {formatType(item.type)}
-                                            </span>
-                                        )}
-                                        {item.organisme && (
-                                            <span className='certif-org-italic'>
-                                                — {item.organisme}
+                            return (
+                                <article
+                                    key={item.id}
+                                    className='certif-row'
+                                    role='button'
+                                    tabIndex={0}
+                                    aria-label={`Consulter ${item.titre}`}
+                                    onClick={() => ouvrirModale(item)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter' || e.key === ' ') {
+                                            e.preventDefault()
+                                            ouvrirModale(item)
+                                        }
+                                    }}
+                                >
+                                    {/* minia certif */}
+                                    <div className='certif-thumb'>
+                                        {imagePrincipale ? (
+                                            <img src={imagePrincipale} alt={item.titre} loading='lazy' />
+                                        ) : (
+                                            <span aria-hidden='true'>
+                                                {(item.organisme || item.titre || 'C').slice(0, 2).toUpperCase()}
                                             </span>
                                         )}
                                     </div>
-                                </div>
 
-                                <div className='certif-right'>
-                                    {item.statut && (
-                                        <span className={`certif-badge-statut ${getStatutClass(item.statut)}`}>
-                                            {item.statut}
-                                        </span>
-                                    )}
-                                    <span className='certif-arrow' aria-hidden='true'>→</span>
-                                </div>
-                            </article>
-                        ))}
+                                    <div className='certif-info'>
+                                        <h3 className='certif-name'>{item.titre}</h3>
+
+                                        <div className='certif-subline'>
+                                            {item.type && (
+                                                <span className={`certif-badge-type is-${item.type}`}>
+                                                    {formatType(item.type)}
+                                                </span>
+                                            )}
+                                            {item.organisme && (
+                                                <span className='certif-org-italic'>
+                                                    — {item.organisme}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    <div className='certif-right'>
+                                        {item.statut && (
+                                            <span className={`certif-badge-statut ${getStatutClass(item.statut)}`}>
+                                                {item.statut}
+                                            </span>
+                                        )}
+                                        <span className='certif-arrow' aria-hidden='true'>→</span>
+                                    </div>
+                                </article>
+                            )
+                        })}
                     </div>
                 )}
             </div>
@@ -157,9 +187,19 @@ function Certifications({ certifications = [], loading = false }) {
                             <span className='certif-modal-org'>{selectedCertif.organisme}</span>
                         )}
 
-                        {selectedCertif.image_url ? (
+                        {modalImages.length > 0 ? (
                             <div className='certif-modal-image'>
-                                <img src={selectedCertif.image_url} alt={`Certificat ${selectedCertif.titre}`} />
+                                <img
+                                    src={modalImages[imageIndex].image}
+                                    alt={`Certificat ${selectedCertif.titre}`}
+                                />
+                                {modalImages.length > 1 && (
+                                    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px', marginTop: '8px' }}>
+                                        <button type='button' onClick={imagePrecedente}>←</button>
+                                        <span>{imageIndex + 1} / {modalImages.length}</span>
+                                        <button type='button' onClick={imageSuivante}>→</button>
+                                    </div>
+                                )}
                             </div>
                         ) : (
                             <div className='certif-modal-placeholder'>
@@ -171,28 +211,16 @@ function Certifications({ certifications = [], loading = false }) {
                             <p className='certif-modal-desc'>{selectedCertif.description}</p>
                         )}
 
-                        {(selectedCertif.lien || selectedCertif.lien_writeups) && (
+                        {selectedCertif.lien && (
                             <div className='certif-modal-links'>
-                                {selectedCertif.lien && (
-                                    <a
-                                        href={selectedCertif.lien}
-                                        target='_blank'
-                                        rel='noopener noreferrer'
-                                        className='certif-modal-btn is-primary'
-                                    >
-                                        Voir le profil
-                                    </a>
-                                )}
-                                {selectedCertif.lien_writeups && (
-                                    <a
-                                        href={selectedCertif.lien_writeups}
-                                        target='_blank'
-                                        rel='noopener noreferrer'
-                                        className='certif-modal-btn is-secondary'
-                                    >
-                                        Writeups GitHub
-                                    </a>
-                                )}
+                                <a
+                                    href={selectedCertif.lien}
+                                    target='_blank'
+                                    rel='noopener noreferrer'
+                                    className='certif-modal-btn is-primary'
+                                >
+                                    Voir le certificat / profil
+                                </a>
                             </div>
                         )}
                     </div>

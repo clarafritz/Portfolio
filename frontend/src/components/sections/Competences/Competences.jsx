@@ -52,7 +52,16 @@ function Competences({ competences = [], loading }) {
                             <ul className='competences-list'>
                                 {groupesCategories[categorie].map((competence) => (
                                     <li className='competence-item' key={competence.id}>
-                                        <span className='competence-nom'>{competence.nom}</span>
+                                        <span className='competence-nom' style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                            {competence.logo && (
+                                                <img
+                                                    src={competence.logo}
+                                                    alt=''
+                                                    style={{ width: '20px', height: '20px', objectFit: 'contain' }}
+                                                />
+                                            )}
+                                            {competence.nom}
+                                        </span>
                                         {competence.niveau && (
                                             <span className='competence-niveau'>{competence.niveau}</span>
                                         )}

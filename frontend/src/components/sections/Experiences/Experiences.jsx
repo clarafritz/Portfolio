@@ -39,9 +39,19 @@ function Experiences({ experiences = [], loading }) {
                 {listeExperiences.map((exp) => (
                     <article className='experience-card' key={exp.id}>
                         <div className='experience-header'>
-                            <div>
-                                <h4>{exp.poste_ou_diplome}</h4>
-                                <p className='experience-company'>{exp.organisation}</p>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                {exp.logo && (
+                                    <img
+                                        src={exp.logo}
+                                        alt={exp.organisation}
+                                        className='experience-logo'
+                                        style={{ width: '40px', height: '40px', objectFit: 'contain' }}
+                                    />
+                                )}
+                                <div>
+                                    <h4>{exp.intitule}</h4>
+                                    <p className='experience-company'>{exp.organisation}</p>
+                                </div>
                             </div>
 
                             <span className='experience-dates'>{exp.periode}</span>

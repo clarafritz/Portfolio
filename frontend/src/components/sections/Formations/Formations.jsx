@@ -2,7 +2,6 @@
 Formations.jsx -> section formation portfolio
 
 ==> affiche : parcours académique depuis la BDD
-(texte a revoir)
 ---------------------------- */
 import './Formations.css';
 
@@ -39,9 +38,19 @@ function Formations({ experiences = [], loading }) {
                     {listeFormations.map((form) => (
                         <article className='formation-card' key={form.id}>
                             <div className='formation-header'>
-                                <div>
-                                    <h4>{form.poste_ou_diplome}</h4>
-                                    <p className='formation-organisation'>{form.organisation}</p>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                    {form.logo && (
+                                        <img
+                                            src={form.logo}
+                                            alt={form.organisation}
+                                            className='formation-logo'
+                                            style={{ width: '40px', height: '40px', objectFit: 'contain' }}
+                                        />
+                                    )}
+                                    <div>
+                                        <h4>{form.intitule}</h4>
+                                        <p className='formation-organisation'>{form.organisation}</p>
+                                    </div>
                                 </div>
                                 <span className='formation-periode'>{form.periode}</span>
                             </div>
