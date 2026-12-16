@@ -1,0 +1,157 @@
+.parcours {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+
+.parcours-heading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #3a2e28;
+  margin: 0 0 3rem 0;
+}
+
+.parcours-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.parcours-row {
+  display: grid;
+  grid-template-columns: 185px 36px 1fr;
+  align-items: stretch;
+}
+
+/* Colonne gauche : période + type */
+.parcours-left {
+  text-align: right;
+  padding-top: 1.35rem;
+  padding-right: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+}
+
+.parcours-periode {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6b5b52;
+}
+
+.parcours-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.parcours-type.is-formation {
+  color: #b87a67;
+}
+
+.parcours-type.is-experience {
+  color: #3a6b5c;
+}
+
+/* Axe central vertical + point */
+.parcours-axis {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.parcours-axis::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background-color: #d6c5ba;
+}
+
+.parcours-dot {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.55rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: #f7f3ef;
+  border: 2px solid #8a7970;
+}
+
+.parcours-row.is-experience .parcours-dot {
+  background-color: #3a6b5c;
+  border-color: #3a6b5c;
+}
+
+/* Colonne droite : carte */
+.parcours-card {
+  background-color: #ffffff;
+  border: 1px solid #eadfd7;
+  border-radius: 12px;
+  padding: 1.35rem 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.parcours-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0.75rem;
+}
+
+.parcours-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.parcours-card-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #2f2520;
+  margin: 0 0 0.3rem 0;
+}
+
+.parcours-location {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: #7a6a60;
+  margin: 0;
+}
+
+.parcours-description {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  color: #4a3f39;
+}
+
+/* Responsive mobile */
+@media (max-width: 700px) {
+  .parcours-row {
+    grid-template-columns: 24px 1fr;
+  }
+
+  .parcours-left {
+    grid-column: 2;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    padding: 0 0 0.5rem 0;
+  }
+
+  .parcours-axis {
+    grid-row: 1 / span 2;
+  }
+
+  .parcours-card {
+    grid-column: 2;
+  }
+}

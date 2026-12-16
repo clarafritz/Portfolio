@@ -8,14 +8,12 @@ import { useState, useEffect } from 'react';
 import { fetchPortfolioData } from './services/api';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
-import About from './components/sections/About/About';
-import Experiences from './components/sections/Experiences/Experiences';
 import Competences from './components/sections/Competences/Competences';
-import Formations from './components/sections/Formations/Formations';
 import Projets from './components/sections/Projets/Projets';
 import Certifications from './components/sections/Certifications/Certifications';
 import Contact from './components/sections/Contact/Contact';
 import Admin from './components/admin/Admin';
+import Parcours from './components/sections/Parcours/Parcours';
 
 
 //Fonction : affiche le contenu principal du portfolio 
@@ -33,7 +31,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  //state: afficher vue guest / admi
+  //state: afficher vue guest / admin
   const [isAdminView, setIsAdminView] = useState(window.location.hash === '#admin');
 
   // Fonction : Recup data portfolio depuis API Express
@@ -54,7 +52,7 @@ function App() {
     loadPortfolioData();
   }, []);
 
-  // ouvre vu admin discrement -> pas de btn portfolio
+  // ouvre vu admin discretement -> pas de btn portfolio
   // hashchange permet de ne pas reload la page au changement vue
   useEffect(() => {
     const handleHashChange = () => {
@@ -93,13 +91,13 @@ function App() {
 
             <div className='hero-content'>
               <p className='hero-label'>
-                {profil?.disponibilite || 'RECHERCHE STAGE (AVRIL – JUILLET 2027) & ALTERNANCE (SEPT. 2027) • CYBERSÉCURITÉ'}
+                {profil?.disponibilite || "Recherche d'un stage de 4 mois (avril – juillet 2027) et d'une alternance (dès septembre 2027) en cybersécurité"}
               </p>
               <h1 className='hero-title'>
                 Bonjour, moi c'est <span>Clara.</span>
               </h1>
               <p className='hero-description'>
-                {profil?.accroche || "Comprendre comment une application est construite pour mieux en appréhender les failles et la sécuriser. Actuellement en Bachelor Développement Fullstack, je suis admise en Bachelor 3 Cybersécurité & Ethical Hacking à l'EFREI Paris pour septembre 2027. Je recherche un stage de 4 mois (avril – juillet 2027) idéalement en cybersécurité, suivi d'une alternance de 12 mois dès septembre 2027 en cybersécurité (prolongeable 24 mois en Mastère)."}
+                {profil?.accroche || "Comprendre comment une application est conçue pour mieux en appréhender les failles et la sécuriser. Actuellement en Bachelor Développement Fullstack, je suis admise en Bachelor 3 Cybersécurité & Ethical Hacking à l'EFREI Paris pour septembre 2027. Je suis à la recherche d'un stage de 4 mois (5 avril – 31 juillet 2027) suivi d'une alternance de 12 mois dès septembre 2027 en cybersécurité (renouvelable 24 mois pour la poursuite en Bac+5), idéalement au sein de la même entreprise."}
               </p>
 
               {/* refonte : changement btn accueil : CV + me contacter */}
@@ -184,9 +182,7 @@ function App() {
 
           {error && <p className='api-warning'>{error}</p>}
 
-          <About profil={profil} loading={loading} />
-          <Formations experiences={portfolioData.experiences} loading={loading} />
-          <Experiences experiences={portfolioData.experiences} loading={loading} />
+          <Parcours experiences={portfolioData.experiences} loading={loading} />
           <Competences competences={portfolioData.competences} loading={loading} />
           <Projets projets={portfolioData.projets} loading={loading} />
           <Certifications certifications={portfolioData.certifications} loading={loading} />
