@@ -57,7 +57,7 @@ CREATE TABLE competences (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
     categorie VARCHAR(50) NOT NULL,
-    niveau VARCHAR(50),
+    niveau TEXT,
     logo TEXT
 );
 
@@ -127,20 +127,19 @@ INSERT INTO projets (titre, categorie, statut, resume, description, amelioration
 ('Calculateur IPv4 CLI', 'cyber', 'Prochainement', 'Outil terminal en Python automatisant les calculs d''adressage IPv4 et le découpage en sous-réseaux.', 'Script d''administration réseau permettant de valider une adresse IP/CIDR, convertir les masques en binaire/décimal, calculer l''adresse réseau, le broadcast, la plage d''hôtes utilisables et identifier la classe/portée RFC 1918.', 'Améliorations : Découpage VLSM multi-sous-réseaux et export du plan d''adressage en JSON/CSV.', 'Python, Réseaux TCP/IP, CIDR, CLI', '', 'https://github.com/clarafritz');
 
 INSERT INTO competences (nom, categorie, niveau) VALUES
-('OWASP Top 10 & Sécurité Web', 'Cybersécurité & Réseau', 'Pratique régulière'),
-('Modèles OSI & TCP/IP (DHCP, DNS, ARP)', 'Cybersécurité & Réseau', 'Bases solides'),
-('Cryptanalyse & Hachage', 'Cybersécurité & Réseau', 'Pratique régulière'),
-('Linux, Windows & Docker', 'Cybersécurité & Réseau', 'Intermédiaire'),
-('Nmap, Wireshark & Burp Suite', 'Cybersécurité & Réseau', 'Pratique CTF'),
-('Notions SOC, RGPD & Gouvernance IA', 'Cybersécurité & Réseau', 'En cours'),
-('JavaScript (ES6+) & TypeScript', 'Développement Fullstack', 'Maîtrisé'),
-('React & Vite', 'Développement Fullstack', 'Maîtrisé'),
-('Node.js & Express', 'Développement Fullstack', 'Intermédiaire'),
-('Python & PHP', 'Développement Fullstack', 'Intermédiaire'),
-('MySQL, PostgreSQL & MongoDB', 'Développement Fullstack', 'Intermédiaire'),
-('Git, GitHub & Power BI', 'Outils & Transversal', 'Maîtrisé'),
-('Rédaction de Writeups & Documentation', 'Outils & Transversal', 'Pratique régulière'),
-('Anglais Technique (Niveau B1)', 'Outils & Transversal', 'Opérationnel');
+('Sécurité Web & OWASP Top 10', 'Cybersécurité & Réseau', 'Injections SQL, obfuscation JS, interception HTTP (Burp Suite) & contrôle d''accès (CTF Root-Me / TryHackMe)'),
+('Réseaux TCP/IP & Adressage IPv4', 'Cybersécurité & Réseau', 'Analyse de trames avec Wireshark, scan de ports Nmap, modèle OSI & calcul de sous-réseaux CIDR en Python'),
+('Cryptanalyse & Cassage de mots de passe', 'Cybersécurité & Réseau', 'Chiffrement César & force brute (projet CryptoLab), Hashcat / wordlists (MD5, SHA-256) & hachage bcrypt'),
+('Systèmes Linux & Windows', 'Cybersécurité & Réseau', 'Navigation en ligne de commande (CLI), gestion des droits et privilèges (chmod, sudo) & environnements CTF'),
+('Notions SOC & Conformité (RGPD / IA)', 'Cybersécurité & Réseau', 'Découverte SIEM & détection d''incidents (TryHackMe Cyber Security 101 / Advent of Cyber), attestation RGPD (CNIL) & gouvernance IA'),
+('Développement Front-End & Intégration', 'Développement Fullstack', 'Interfaces responsives et modernes avec React, Vite, HTML5, CSS3/SCSS et Tailwind CSS'),
+('JavaScript & TypeScript', 'Développement Fullstack', 'Programmation asynchrone, manipulation du DOM, typage statique et architecture par composants'),
+('Back-End & Conception d''API REST', 'Développement Fullstack', 'Développement serveur, routage et authentification sécurisée (JWT) avec Node.js, Express, Python (Flask) et PHP'),
+('Bases de Données Relationnelles & NoSQL', 'Développement Fullstack', 'Modélisation, requêtage et administration sous MySQL, PostgreSQL et MongoDB'),
+('Versioning & Conteneurisation', 'Outils & Transversal', 'Gestion de code source, branches et travail collaboratif avec Git/GitHub et déploiement sous Docker'),
+('Conception & Modélisation SI', 'Outils & Transversal', 'Structuration d''architectures applicatives et de modèles de données (Merise, UML)'),
+('Documentation Technique & Writeups', 'Outils & Transversal', 'Rédaction de rapports de résolution CTF, cahiers des charges et documentation projet'),
+('Veille Cybersécurité & Anglais Technique', 'Outils & Transversal', 'Suivi des alertes de sécurité (ANSSI, CERT-FR) et lecture de documentation technique (Niveau B1)');
 
 INSERT INTO experiences (type, intitule, organisation, periode, description) VALUES
 ('formation', 'Bachelor 3 — Cybersécurité & Ethical Hacking (Admise)', 'EFREI Paris', '09/2027 – 08/2028', 'Spécialisation en sécurité offensive et défensive, sécurité des réseaux, des systèmes et gouvernance cyber. Rythme alternance : 1 à 2 semaines en école / 2 semaines en entreprise, puis temps plein dès avril 2028 (poursuite envisagée en cycle Bac+5).'),
