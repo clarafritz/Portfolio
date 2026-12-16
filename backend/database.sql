@@ -24,6 +24,7 @@ CREATE TABLE profil (
     github_url TEXT,
     tryhackme_url TEXT,
     rootme_url TEXT,
+    whatsapp_url TEXT,
     cv_url TEXT
 );
 
@@ -102,18 +103,20 @@ CREATE TABLE messages (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-INSERT INTO profil (nom, titre, accroche, disponibilite, email, ville, linkedin_url, github_url, tryhackme_url, rootme_url, cv_url)
+
+INSERT INTO profil (nom, titre, accroche, disponibilite, email, ville, linkedin_url, github_url, tryhackme_url, rootme_url, whatsapp_url, cv_url)
 VALUES (
     'Clara Fritz',
     'Admise Bachelor 3 Cybersécurité & Ethical Hacking — EFREI Paris',
-    'Comprendre comment une application est construite pour mieux en appréhender les failles et la sécuriser. Actuellement en Bachelor Développement Fullstack, je suis admise en Bachelor 3 Cybersécurité & Ethical Hacking à l''EFREI Paris pour septembre 2027. Je recherche un stage de 4 mois (avril – juillet 2027) idéalement en cybersécurité, suivi d''une alternance de 12 mois dès septembre 2027 en cybersécurité (prolongeable 24 mois en Mastère).',
-    'RECHERCHE STAGE (AVRIL – JUILLET 2027) & ALTERNANCE (SEPT. 2027) • CYBERSÉCURITÉ',
+    'Comprendre comment une application est conçue pour mieux en appréhender les failles et la sécuriser. Actuellement en Bachelor Développement Fullstack, je suis admise en Bachelor 3 Cybersécurité & Ethical Hacking à l''EFREI Paris pour septembre 2027. Je suis à la recherche d''un stage de 4 mois (5 avril – 31 juillet 2027) suivi d''une alternance de 12 mois dès septembre 2027 en cybersécurité (renouvelable 24 mois pour la poursuite en Bac+5), idéalement au sein de la même entreprise.',
+    'Recherche d''un stage de 4 mois (avril – juillet 2027) et d''une alternance (dès septembre 2027) en cybersécurité',
     'clara.fritz@3wa.io',
     'Levallois-Perret / Paris',
     'https://www.linkedin.com/in/clarafritz',
     'https://github.com/clarafritz',
     'https://tryhackme.com/p/clarafritz',
     'https://www.root-me.org/clarafritz',
+    'https://wa.me/33767604390',
     '/CV_Clara_Fritz.pdf'
 );
 

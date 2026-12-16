@@ -47,11 +47,11 @@ router.post('/login', async (req, res) => {
 
 /* PROFIL : MAJ infos perso */
 router.put('/profil/:id', verifyAdmin, async (req, res) => {
-  const { nom, titre, accroche, disponibilite, email, ville, linkedin_url, github_url, tryhackme_url, rootme_url, cv_url } = req.body;
+  const { nom, titre, accroche, disponibilite, email, ville, linkedin_url, github_url, tryhackme_url, rootme_url, whatsapp_url, cv_url } = req.body;
   try {
     await db.query(
-      `UPDATE profil SET nom=?, titre=?, accroche=?, disponibilite=?, email=?, ville=?, linkedin_url=?, github_url=?, tryhackme_url=?, rootme_url=?, cv_url=? WHERE id=?`,
-      [nom, titre, accroche, disponibilite, email, ville, linkedin_url, github_url, tryhackme_url, rootme_url, cv_url, req.params.id]
+      `UPDATE profil SET nom=?, titre=?, accroche=?, disponibilite=?, email=?, ville=?, linkedin_url=?, github_url=?, tryhackme_url=?, rootme_url=?, whatsapp_url=?, cv_url=? WHERE id=?`,
+      [nom, titre, accroche, disponibilite, email, ville, linkedin_url, github_url, tryhackme_url, rootme_url, whatsapp_url, cv_url, req.params.id]
     );
     res.json({ message: 'Profil mis à jour.' });
   } catch (err) {

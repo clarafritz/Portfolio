@@ -1,7 +1,7 @@
 /* ----------------------------
 AdminProfil.jsx -> Permet de modif les infos du profil 
 
-==> Form pour edition via BDD +  Enregistre modif via PUT /api/admin/profil/:id + refresh portfolio
+==> Form pour edition via BDD + Enregistre modif via PUT /api/admin/profil/:id + refresh portfolio
 ---------------------------- */
 import { useState, useEffect } from 'react';
 import { updateProfil } from '../../services/api';
@@ -22,6 +22,7 @@ function AdminProfil({ profil, onRefresh, onFeedback }) {
     github_url: '',
     tryhackme_url: '',
     rootme_url: '',
+    whatsapp_url: '',
     cv_url: '',
   });
   const [saving, setSaving] = useState(false);
@@ -39,6 +40,7 @@ function AdminProfil({ profil, onRefresh, onFeedback }) {
         github_url: profil.github_url || '',
         tryhackme_url: profil.tryhackme_url || '',
         rootme_url: profil.rootme_url || '',
+        whatsapp_url: profil.whatsapp_url || '',
         cv_url: profil.cv_url || '',
       });
     }
@@ -80,7 +82,7 @@ function AdminProfil({ profil, onRefresh, onFeedback }) {
         </div>
 
         <div className="admin-field">
-          <label htmlFor="profil-titre">Titre / Sur-titre</label>
+          <label htmlFor="profil-titre">Titre</label>
           <input
             id="profil-titre"
             type="text"
@@ -90,22 +92,22 @@ function AdminProfil({ profil, onRefresh, onFeedback }) {
         </div>
 
         <div className="admin-field full">
-          <label htmlFor="profil-accroche">Accroche (Hero)</label>
-          <textarea
-            id="profil-accroche"
-            rows="2"
-            value={form.accroche}
-            onChange={(e) => handleChange('accroche', e.target.value)}
-          />
-        </div>
-
-        <div className="admin-field full">
-          <label htmlFor="profil-dispo">Disponibilité (À propos / Contact)</label>
+          <label htmlFor="profil-dispo">Sur-titre</label>
           <textarea
             id="profil-dispo"
             rows="2"
             value={form.disponibilite}
             onChange={(e) => handleChange('disponibilite', e.target.value)}
+          />
+        </div>
+
+        <div className="admin-field full">
+          <label htmlFor="profil-accroche">Accroche</label>
+          <textarea
+            id="profil-accroche"
+            rows="3"
+            value={form.accroche}
+            onChange={(e) => handleChange('accroche', e.target.value)}
           />
         </div>
 
@@ -169,12 +171,23 @@ function AdminProfil({ profil, onRefresh, onFeedback }) {
           />
         </div>
 
-        <div className="admin-field full">
+        <div className="admin-field">
+          <label htmlFor="profil-whatsapp">Lien WhatsApp</label>
+          <input
+            id="profil-whatsapp"
+            type="url"
+            placeholder="https://wa.me/33767604390"
+            value={form.whatsapp_url}
+            onChange={(e) => handleChange('whatsapp_url', e.target.value)}
+          />
+        </div>
+
+        <div className="admin-field">
           <label htmlFor="profil-cv">Lien CV (PDF)</label>
           <input
             id="profil-cv"
             type="text"
-            placeholder="/cv-clara-fritz.pdf ou URL"
+            placeholder="/CV_Clara_Fritz.pdf ou URL"
             value={form.cv_url}
             onChange={(e) => handleChange('cv_url', e.target.value)}
           />
