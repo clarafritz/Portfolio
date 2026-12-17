@@ -113,8 +113,18 @@ function Projets({ projets = [] }) {
                                                 loading='lazy'
                                             />
                                         ) : (
+                                            /*refonte: icone cyber/code + label (eviter repeter titre) */
                                             <div className='projet-cover-placeholder' aria-hidden='true'>
-                                                <span>{projet.titre}</span>
+                                                {projet.categorie === 'cyber' ? (
+                                                    <svg viewBox='0 0 24 24' width='36' height='36' fill='currentColor'>
+                                                        <path d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z' />
+                                                    </svg>
+                                                ) : (
+                                                    <svg viewBox='0 0 24 24' width='36' height='36' fill='currentColor'>
+                                                        <path d='M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z' />
+                                                    </svg>
+                                                )}
+                                                <span className='projet-cover-placeholder-label'>Aperçu à venir</span>
                                             </div>
                                         )}
                                     </div>
@@ -153,7 +163,7 @@ function Projets({ projets = [] }) {
 
                                     {/* lien bas carte*/}
                                     <div className='projet-footer'>
-                                        <span className='projet-more'>Voir détails →</span>
+                                        <span className='projet-more'>Détails →</span>
 
                                         <div className='projet-links'>
                                             {projet.lien_demo && (
@@ -221,7 +231,7 @@ function Projets({ projets = [] }) {
                                     alt={selectedProjet.titre}
                                 />
                                 {modalImages.length > 1 && (
-                                    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px', marginTop: '8px' }}>
+                                    <div className='projet-modal-carousel-nav'>
                                         <button type='button' onClick={imagePrecedente}>←</button>
                                         <span>{imageIndex + 1} / {modalImages.length}</span>
                                         <button type='button' onClick={imageSuivante}>→</button>
@@ -270,7 +280,7 @@ function Projets({ projets = [] }) {
                                     rel='noopener noreferrer'
                                     className='projet-modal-btn is-primary'
                                 >
-                                    ▶ Voir le projet en ligne
+                                    ▶ Voir le projet
                                 </a>
                             )}
                             {selectedProjet.lien_github && (
@@ -280,7 +290,7 @@ function Projets({ projets = [] }) {
                                     rel='noopener noreferrer'
                                     className='projet-modal-btn is-secondary'
                                 >
-                                    Github
+                                    GitHub
                                 </a>
                             )}
                         </div>

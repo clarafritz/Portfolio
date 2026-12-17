@@ -121,10 +121,40 @@ VALUES (
 );
 
 INSERT INTO projets (titre, categorie, statut, resume, description, ameliorations, technologies, lien_demo, lien_github) VALUES
-('CryptoLab V1', 'cyber', 'En ligne', 'Laboratoire web de chiffrement César, analyse fréquentielle et attaque par force brute.', 'Application web interactive dédiée à la cryptanalyse classique. Permet de chiffrer/déchiffrer un message, de visualiser la distribution fréquentielle des lettres et de casser automatiquement un texte chiffré grâce à un double algorithme (lexique français de 30 000 mots + écart statistique).', 'Améliorations : Ajout du chiffrement polyalphabétique de Vigenère (indice de coïncidence / Kasiski) et du masque binaire XOR.', 'Python, Flask, Cryptanalyse, Tests Unitaires, HTML/CSS/JS', 'https://clarafritz.pythonanywhere.com', 'https://github.com/clarafritz/CryptoLab'),
-('Bloom V1', 'fullstack', 'En ligne', 'Application web fullstack combinant calendrier interactif et gestionnaire de tâches.', 'Outil de productivité conçu pour centraliser l''organisation quotidienne : création, filtrage et suivi des tâches intégrés directement à une vue calendrier dynamique.', 'Améliorations : Remplacement du stockage local par une base de données complète et ajout d''un système d''authentification multi-utilisateurs.', 'React, JavaScript, Tailwind CSS', 'https://todolist-bloom.vercel.app', 'https://github.com/clarafritz/Todolist'),
-('Portfolio Cyber & Fullstack', 'fullstack', 'En cours', 'Portfolio professionnel administrable avec API REST sécurisée et base de données MySQL.', 'Conception et développement d''une application fullstack complète permettant de présenter mes projets cyber et web, mes statistiques CTF et mon parcours, pilotée par un back-office sécurisé (JWT + bcrypt).', 'Améliorations : Ajout d''un flux RSS d''actualités cyber et d''un export automatique des statistiques CTF.', 'React, Vite, Tailwind CSS, Node.js, Express, MySQL', '', 'https://github.com/clarafritz/Portfolio'),
-('Calculateur IPv4 CLI', 'cyber', 'Prochainement', 'Outil terminal en Python automatisant les calculs d''adressage IPv4 et le découpage en sous-réseaux.', 'Script d''administration réseau permettant de valider une adresse IP/CIDR, convertir les masques en binaire/décimal, calculer l''adresse réseau, le broadcast, la plage d''hôtes utilisables et identifier la classe/portée RFC 1918.', 'Améliorations : Découpage VLSM multi-sous-réseaux et export du plan d''adressage en JSON/CSV.', 'Python, Réseaux TCP/IP, CIDR, CLI', '', 'https://github.com/clarafritz');
+('CryptoLab V1', 'cyber', 'En ligne',
+ 'Laboratoire web de chiffrement César, analyse fréquentielle et attaque par force brute automatique.',
+ 'Outil de cryptanalyse classique développé en Python et Flask pour m''accompagner dans mes challenges Root-Me. Il permet de chiffrer et déchiffrer un message (26 décalages), de visualiser la distribution des lettres (A–Z) par rapport à la moyenne française, et de casser automatiquement un texte chiffré grâce à un double algorithme : correspondance avec un lexique de 30 000 mots (Lexique 4.1) et écart statistique.',
+ '- Dictionnaire et fréquences anglaises avec sélecteur FR/EN
+- Chiffrement de Vigenère (Kasiski / indice de coïncidence) et masque binaire XOR
+- Résolution automatique de substitution monoalphabétique',
+ 'Python, Flask, Cryptanalyse, Tests Unitaires, HTML/CSS/JS',
+ 'https://clarafritz.pythonanywhere.com',
+ 'https://github.com/clarafritz/CryptoLab'),
+
+('Bloom V1', 'fullstack', 'En ligne',
+ 'Application web combinant calendrier interactif, gestionnaire de tâches, notes et suivi d''objectifs.',
+ 'Outil de productivité conçu pour centraliser l''organisation quotidienne : création, filtrage et suivi des tâches intégrés à une vue calendrier dynamique, accompagnés d''un espace de prise de notes et d''une section dédiée aux objectifs (goals).',
+ '- Remplacement du stockage local par une base de données persistante avec authentification multi-utilisateurs
+- Ajout d''alertes par e-mail pour les événements du calendrier',
+ 'React, JavaScript, Tailwind CSS',
+ 'https://todolist-bloom.vercel.app',
+ 'https://github.com/clarafritz/Todolist'),
+
+('Portfolio Cyber & Fullstack', 'fullstack', 'En cours',
+ 'Portfolio administrable avec API REST sécurisée et base de données MySQL.',
+ 'Conception et développement d''une application fullstack complète permettant de présenter mes projets cyber et web, mes statistiques CTF et mon parcours, pilotée par un back-office sécurisé (JWT et bcrypt).',
+ '- Synchronisation automatique des points et challenges validés sur TryHackMe et Root-Me',
+ 'React, Vite, Tailwind CSS, Node.js, Express, MySQL',
+ '',
+ 'https://github.com/clarafritz/Portfolio'),
+
+('Calculateur IPv4 CLI', 'cyber', 'Prochainement',
+ 'Futur outil terminal en Python automatisant les calculs d''adressage IPv4 et le découpage en sous-réseaux.',
+ 'Projet à venir : script d''administration réseau permettant de saisir et valider une adresse IP/CIDR, convertir les masques en binaire/décimal, calculer l''adresse réseau, le broadcast et la plage d''hôtes utilisables, identifier le type d''adresse (privée RFC 1918, publique, loopback) et générer un résumé clair dans le terminal.',
+ '',
+ 'Python, Réseaux TCP/IP, CIDR, CLI',
+ '',
+ '');
 
 INSERT INTO competences (nom, categorie, niveau) VALUES
 ('Sécurité Web & OWASP Top 10', 'Cybersécurité & Réseau', 'Injections SQL, obfuscation JS, interception HTTP (Burp Suite) & contrôle d''accès (CTF Root-Me / TryHackMe)'),

@@ -75,14 +75,20 @@ Projets.css -> CSS projets & modale
                 width: 100%;
                 height: 100%;
                 display: flex;
+                flex-direction: column;
                 align-items: center;
                 justify-content: center;
+                gap: 0.45rem;
                 padding: 1rem;
                 text-align: center;
-                font-family: 'Cormorant Garamond', Georgia, serif;
-                font-size: 1.5rem;
-                font-weight: 700;
-                @apply text-espresso/60;
+                @apply text-espresso/40;
+
+                .projet-cover-placeholder-label {
+                    font-size: 0.78rem;
+                    font-weight: 600;
+                    letter-spacing: 0.06em;
+                    text-transform: uppercase;
+                }
             }
         }
 
@@ -243,15 +249,30 @@ Projets.css -> CSS projets & modale
 
         .projet-modal-cover {
             width: 100%;
-            height: 220px;
-            border-radius: 10px;
-            overflow: hidden;
             margin-top: 0.5rem;
 
             img {
                 width: 100%;
-                height: 100%;
+                height: 220px;
+                border-radius: 10px;
                 object-fit: cover;
+            }
+
+            .projet-modal-carousel-nav {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 0.75rem;
+                margin-top: 0.6rem;
+                font-size: 0.85rem;
+
+                button {
+                    @apply bg-beige text-espresso;
+                    border: 1px solid rgb(0 0 0 / 10%);
+                    border-radius: 6px;
+                    padding: 0.25rem 0.65rem;
+                    cursor: pointer;
+                }
             }
         }
 
@@ -283,16 +304,21 @@ Projets.css -> CSS projets & modale
         }
 
         .projet-modal-v2 {
-            @apply bg-beige/70;
-            padding: 0.9rem 1rem;
-            border-radius: 10px;
-            font-size: 0.88rem;
+            @apply bg-beige/40 text-espresso/75;
+            border: 1px solid rgb(0 0 0 / 6%);
+            padding: 0.7rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
             line-height: 1.5;
+            white-space: pre-line;
 
             strong {
                 display: block;
-                margin-bottom: 0.25rem;
-                @apply text-terracotta;
+                margin-bottom: 0.2rem;
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                @apply text-espresso/60;
             }
         }
 
