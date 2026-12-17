@@ -179,7 +179,56 @@ INSERT INTO experiences (type, intitule, organisation, periode, description) VAL
 ('formation', 'Baccalauréat Général — Mention Bien (Spécialité NSI)', 'Institution Saint-Dominique — Neuilly-sur-Seine', '09/2022 – 06/2025', 'Spécialité Numérique et Sciences Informatiques (NSI) : programmation Python, algorithmique, structures de données (arbres), bases du SQL, architectures matérielles et représentation des données (binaire, hexadécimal).');
 
 INSERT INTO certifications (type, titre, organisme, statut, description, lien) VALUES
-('ctf', 'TryHackMe — Top 6 % Mondial (Niveau 0x8)', 'TryHackMe', 'Pre-Security validé • Cyber Security 101 (72 %)', 'Pratique quotidienne offensive & défensive (réseau, Linux, analyse de trames, exploitation web). Prochains parcours : SOC Level 1 & Jr Penetration Tester.', 'https://github.com/clarafritz'),
-('ctf', 'Root-Me — 360 points (31 challenges validés)', 'Root-Me', 'Web-Client, Web-Serveur, Réseau & Cryptanalyse', 'Résolution de challenges pratiques (HTTP, obfuscation JS, verb tampering, analyse réseau).', ''),
-('certif', 'AI Cybersecurity and Governance', 'Columbia University (Columbia+)', 'En cours — Module 1/6', 'Programme universitaire dédié à la sécurisation des systèmes d''intelligence artificielle, à la gestion des risques cyber et à la gouvernance des données.', ''),
-('certif', 'Atelier RGPD (Modules 1 à 4)', 'CNIL', 'Certificat validé', 'Maîtrise du cadre réglementaire européen sur la protection des données personnelles, la sécurité des traitements et la conformité.', '');
+('ctf', 'Pre-Security', 'TryHackMe',
+ 'Validé',
+ 'Parcours fondamental de cybersécurité couvrant les bases techniques indispensables :
+- Réseaux : fonctionnement d''Internet, modèle OSI, TCP/IP, DNS, HTTP
+- Systèmes : architecture et prise en main de Linux et Windows
+- Web : principes fondamentaux de la sécurité web
+Mes writeups de labs sont disponibles via le bouton ci-dessous.',
+ 'https://tryhackme.com/p/clarafritz'),
+('ctf', 'Cyber Security 101', 'TryHackMe',
+ 'En cours',
+ 'Parcours complet orienté pratique couvrant les fondamentaux offensifs et défensifs :
+- Systèmes & réseaux : ligne de commande Linux/Windows et bases réseau
+- Cryptographie : chiffrement, hachage et protocoles sécurisés
+- Offensif : exploitation web et bases du pentesting (reconnaissance, exploitation)
+- Défensif : introduction au SOC, SIEM et détection d''incidents',
+ 'https://tryhackme.com/p/clarafritz'),
+('ctf', 'Root-Me — 550 points', 'Root-Me',
+ 'En cours',
+ 'Pratique régulière de challenges CTF (42 challenges validés) répartis dans les catégories suivantes :
+- Réseau : analyse de trames, DNS, FTP, Telnet, SSL, Wireshark
+- Web-Client : HTML, obfuscation JavaScript, Webpack
+- Web-Serveur : HTTP, contournement de filtrage, injections SQL, injection de commande PHP
+- Cryptanalyse : chiffrements classiques (César), encodages ASCII/UU
+- Forensic : métadonnées EXIF, récupération de fichier supprimé
+- Programmation : défis TCP',
+ 'https://www.root-me.org/clarafritz?lang=fr#1da33e67aea935faa61aff12d249f83d'),
+('certif', 'AI Cybersecurity and Governance', 'Columbia University (Columbia+)',
+ 'En cours',
+ 'Online university course (in English) taught by Dr. Neil Daswani.
+Module 1 validated (score: 80%).
+6-module program:
+- Cybersecurity Primer: major data breaches, root cause analysis, and ransomware
+- AI Primer: history, fundamentals of AI/ML, and associated risks
+- Multimodal GenAI Risks: deepfakes, hallucinations, and adversarial attacks
+- Agentic AI Risks: jailbreaks and prompt injections
+- Breaches on and with AI: model extraction, data leakage, and attacks involving AI agents
+- AI Governance and Regulation: governance frameworks, EU AI Act, and FTC regulation',
+ ''),
+('certif', 'Atelier RGPD (Modules 1 à 4)', 'CNIL',
+ 'Validé',
+ 'Parcours officiel de sensibilisation à la protection des données personnelles délivré par la CNIL (score de 100 % obtenu à chacun des 4 modules) :
+- Module 1 : Le RGPD et ses notions clés
+- Module 2 : Les principes de la protection des données
+- Module 3 : Les responsabilités des acteurs
+- Module 4 : Le DPO et les outils de la conformité',
+ '');
+
+INSERT INTO certification_images (certification_id, image, ordre) VALUES
+(1, '/images/certifs/PreSecurity.png', 1),
+(5, '/images/certifs/Module1.png', 1),
+(5, '/images/certifs/Module2.png', 2),
+(5, '/images/certifs/Module3.png', 3),
+(5, '/images/certifs/Module4.png', 4);

@@ -19,11 +19,23 @@ function formatType(type) {
 function getStatutClass(statut) {
     const lower = (statut || '').toLowerCase()
     if (lower.includes('valid') || lower.includes('obtenu')) return 'is-done'
-    if (lower.includes('cours') || lower.includes('%')) return 'is-progress'
+    if (lower.includes('cours')) return 'is-progress'
     return 'is-planned'
 }
 
-// Fonction : affiche certif en bandes compactes + gere modale
+// Fonction: associe chaque card a son logo 
+// Parametre : organisme (string)
+// Return : string (chemin du logo)
+function getOrgLogo(organisme) {
+    const org = (organisme || '').toLowerCase()
+    if (org.includes('tryhackme')) return '/images/logos/THM.png'
+    if (org.includes('root-me')) return '/images/logos/RootMe.jpg'
+    if (org.includes('columbia')) return '/images/logos/ColumbiaUni.svg'
+    if (org.includes('cnil')) return '/images/logos/CNIL.jpg'
+    return ''
+}
+
+// Fonction : affiche certifs en cartes + gere modale
 // Parametres : certifications (tab obj BDD), loading (booleen)
 // Return : JSX
 function Certifications({ certifications = [], loading = false }) {
@@ -77,6 +89,7 @@ function Certifications({ certifications = [], loading = false }) {
         <section id='certifications' className='certifs-section'>
             <div className='certifs-container'>
                 <header className='certifs-header'>
+                    <span className='certifs-kicker'>Pratique & Validation</span>
                     <h2 className='certifs-title'>Certifications & Parcours</h2>
                 </header>
 
@@ -85,14 +98,16 @@ function Certifications({ certifications = [], loading = false }) {
                 ) : certifications.length === 0 ? (
                     <p className='certifs-empty'>Aucune certification renseignée pour le moment.</p>
                 ) : (
-                    <div className='certifs-list'>
+                    /*refonte DA : card comme projets */
+                    <div className='certifs-grid'>
                         {certifications.map((item) => {
-                            const imagePrincipale = item.images && item.images.length > 0 ? item.images[0].image : ''
+                            const orgLogo = getOrgLogo(item.organisme)
+                            const isFullBanner = (item.organisme || '').toLowerCase().includes('tryhackme')
 
                             return (
                                 <article
                                     key={item.id}
-                                    className='certif-row'
+                                    className='certif-card'
                                     role='button'
                                     tabIndex={0}
                                     aria-label={`Consulter ${item.titre}`}
@@ -104,41 +119,51 @@ function Certifications({ certifications = [], loading = false }) {
                                         }
                                     }}
                                 >
-                                    {/* minia certif */}
-                                    <div className='certif-thumb'>
-                                        {imagePrincipale ? (
-                                            <img src={imagePrincipale} alt={item.titre} loading='lazy' />
+                                    <div className='certif-cover'>
+                                        {orgLogo ? (
+                                            <img
+                                                src={orgLogo}
+                                                alt={`Logo ${item.organisme}`}
+                                                className={isFullBanner ? 'certif-cover-logo is-full' : 'certif-cover-logo'}
+                                                loading='lazy'
+                                            />
                                         ) : (
-                                            <span aria-hidden='true'>
-                                                {(item.organisme || item.titre || 'C').slice(0, 2).toUpperCase()}
-                                            </span>
+                                            <div className='certif-cover-placeholder' aria-hidden='true'>
+                                                <span className='certif-cover-initials'>
+                                                    {(item.organisme || item.titre || 'C').slice(0, 2).toUpperCase()}
+                                                </span>
+                                                <span className='certif-cover-org'>{item.organisme}</span>
+                                            </div>
                                         )}
                                     </div>
 
-                                    <div className='certif-info'>
-                                        <h3 className='certif-name'>{item.titre}</h3>
-
-                                        <div className='certif-subline'>
+                                    <div className='certif-body'>
+                                        <div className='certif-badges'>
                                             {item.type && (
                                                 <span className={`certif-badge-type is-${item.type}`}>
                                                     {formatType(item.type)}
                                                 </span>
                                             )}
-                                            {item.organisme && (
-                                                <span className='certif-org-italic'>
-                                                    — {item.organisme}
+                                            {item.statut && (
+                                                <span className={`certif-badge-statut ${getStatutClass(item.statut)}`}>
+                                                    {item.statut}
                                                 </span>
                                             )}
                                         </div>
+
+                                        <h3 className='certif-name'>{item.titre}</h3>
+
+                                        {item.organisme && (
+                                            <span className='certif-org-italic'>{item.organisme}</span>
+                                        )}
+
+                                        {item.description && (
+                                            <p className='certif-summary'>{item.description}</p>
+                                        )}
                                     </div>
 
-                                    <div className='certif-right'>
-                                        {item.statut && (
-                                            <span className={`certif-badge-statut ${getStatutClass(item.statut)}`}>
-                                                {item.statut}
-                                            </span>
-                                        )}
-                                        <span className='certif-arrow' aria-hidden='true'>→</span>
+                                    <div className='certif-footer'>
+                                        <span className='certif-more'>Voir détails →</span>
                                     </div>
                                 </article>
                             )
@@ -194,7 +219,7 @@ function Certifications({ certifications = [], loading = false }) {
                                     alt={`Certificat ${selectedCertif.titre}`}
                                 />
                                 {modalImages.length > 1 && (
-                                    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px', marginTop: '8px' }}>
+                                    <div className='certif-modal-carousel-nav'>
                                         <button type='button' onClick={imagePrecedente}>←</button>
                                         <span>{imageIndex + 1} / {modalImages.length}</span>
                                         <button type='button' onClick={imageSuivante}>→</button>
@@ -202,27 +227,40 @@ function Certifications({ certifications = [], loading = false }) {
                                 )}
                             </div>
                         ) : (
-                            <div className='certif-modal-placeholder'>
-                                <p>Visuel du certificat non disponible ou certification en cours d'obtention.</p>
-                            </div>
+                            !(selectedCertif.organisme || '').toLowerCase().includes('root-me') && (
+                                <div className='certif-modal-placeholder'>
+                                    <p>Visuel du certificat non disponible ou certification en cours d'obtention.</p>
+                                </div>
+                            )
                         )}
 
                         {selectedCertif.description && (
                             <p className='certif-modal-desc'>{selectedCertif.description}</p>
                         )}
 
-                        {selectedCertif.lien && (
-                            <div className='certif-modal-links'>
+                        <div className='certif-modal-links'>
+                            {selectedCertif.lien && (
                                 <a
                                     href={selectedCertif.lien}
                                     target='_blank'
                                     rel='noopener noreferrer'
                                     className='certif-modal-btn is-primary'
                                 >
-                                    Voir le certificat / profil
+                                    {selectedCertif.type === 'ctf' ? 'Voir le profil' : 'Voir le certificat'}
                                 </a>
-                            </div>
-                        )}
+                            )}
+                            {/* ajout : btn vers depo writeups */}
+                            {selectedCertif.organisme === 'TryHackMe' && (
+                                <a
+                                    href='https://github.com/clarafritz/TryHackMe-Writeups'
+                                    target='_blank'
+                                    rel='noopener noreferrer'
+                                    className='certif-modal-btn is-secondary'
+                                >
+                                    Writeups
+                                </a>
+                            )}
+                        </div>
                     </div>
                 </div>
             )}

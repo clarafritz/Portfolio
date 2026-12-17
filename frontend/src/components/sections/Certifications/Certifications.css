@@ -33,102 +33,135 @@ Certifications.css
         }
     }
 
-    .certifs-list {
-        display: flex;
-        flex-direction: column;
-        gap: 0.85rem;
+    .certifs-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
     }
 
-    .certif-row {
+    .certif-card {
         @apply bg-beige/60;
         border: 1px solid rgb(0 0 0 / 8%);
-        border-radius: 12px;
-        padding: 0.9rem 1.2rem;
+        border-radius: 14px;
+        overflow: hidden;
         display: flex;
-        align-items: center;
-        gap: 1rem;
+        flex-direction: column;
         cursor: pointer;
-        transition: transform 0.18s ease, box-shadow 0.18s ease;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
 
         &:hover {
-            transform: translateX(4px);
-            box-shadow: 0 8px 20px rgb(0 0 0 / 6%);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgb(0 0 0 / 8%);
         }
 
-        .certif-thumb {
-            @apply bg-cream text-terracotta;
-            width: 48px;
-            height: 48px;
-            border-radius: 10px;
-            border: 1px solid rgb(0 0 0 / 8%);
-            flex-shrink: 0;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 0.9rem;
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 4px;
+        }
 
-            img {
+        .certif-cover {
+            width: 100%;
+            height: 130px;
+            overflow: hidden;
+            background-color: #ffffff;
+            border-bottom: 1px solid rgb(0 0 0 / 6%);
+
+            .certif-cover-logo {
                 width: 100%;
                 height: 100%;
-                object-fit: cover;
+                object-fit: contain;
+                padding: 1.15rem 2rem;
+
+                &.is-full {
+                    object-fit: cover;
+                    padding: 0;
+                }
+            }
+
+            .certif-cover-placeholder {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 0.25rem;
+                padding: 0.75rem;
+                text-align: center;
+                @apply text-espresso/50;
+
+                .certif-cover-initials {
+                    font-family: 'Cormorant Garamond', Georgia, serif;
+                    font-size: 1.9rem;
+                    font-weight: 700;
+                    line-height: 1;
+                    @apply text-terracotta/80;
+                }
+
+                .certif-cover-org {
+                    font-size: 0.7rem;
+                    font-weight: 600;
+                    letter-spacing: 0.06em;
+                    text-transform: uppercase;
+                }
             }
         }
 
-        .certif-info {
+        .certif-body {
+            padding: 1.1rem 1.15rem 0.75rem;
             flex: 1;
-            min-width: 0;
             display: flex;
             flex-direction: column;
-            gap: 0.35rem;
+            gap: 0.45rem;
 
             .certif-name {
                 font-family: 'Cormorant Garamond', Georgia, serif;
-                font-size: 1.25rem;
+                font-size: 1.35rem;
                 font-weight: 700;
-                line-height: 1.25;
-            }
-
-            .certif-subline {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                gap: 0.45rem;
+                line-height: 1.2;
             }
 
             .certif-org-italic {
-                font-size: 0.82rem;
+                font-size: 0.8rem;
                 font-style: italic;
-                @apply text-espresso/75;
+                @apply text-espresso/70;
+            }
+
+            /* limite a 2 lignes propres sur la mini-carte */
+            .certif-summary {
+                font-size: 0.84rem;
+                line-height: 1.45;
+                @apply text-espresso/80;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
             }
         }
 
-        .certif-right {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 0.35rem;
-            flex-shrink: 0;
-        }
+        .certif-footer {
+            padding: 0.75rem 1.15rem 1rem;
+            border-top: 1px solid rgb(0 0 0 / 6%);
 
-        .certif-arrow {
-            font-size: 0.9rem;
-            font-weight: 600;
-            @apply text-espresso/60;
-            transition: transform 0.18s ease, color 0.18s ease;
-        }
-
-        &:hover .certif-arrow {
-            @apply text-terracotta;
-            transform: translateX(3px);
+            .certif-more {
+                @apply text-terracotta;
+                font-size: 0.8rem;
+                font-weight: 600;
+            }
         }
     }
 
+    .certif-badges {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+    }
+
     .certif-badge-type {
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         font-weight: 600;
-        padding: 0.2rem 0.65rem;
+        padding: 0.18rem 0.6rem;
         border-radius: 999px;
         letter-spacing: 0.03em;
 
@@ -142,12 +175,11 @@ Certifications.css
     }
 
     .certif-badge-statut {
-        font-size: 0.74rem;
+        font-size: 0.7rem;
         font-weight: 600;
-        padding: 0.25rem 0.75rem;
+        padding: 0.18rem 0.6rem;
         border-radius: 999px;
         white-space: nowrap;
-        flex-shrink: 0;
 
         &.is-done {
             background-color: rgb(34 110 70 / 12%);
@@ -202,13 +234,6 @@ Certifications.css
             cursor: pointer;
         }
 
-        .certif-badges {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.45rem;
-        }
-
         .certif-modal-org {
             @apply text-terracotta;
             font-size: 0.78rem;
@@ -235,6 +260,23 @@ Certifications.css
                 height: auto;
                 display: block;
             }
+
+            .certif-modal-carousel-nav {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 0.6rem;
+                font-size: 0.85rem;
+
+                button {
+                    @apply bg-beige text-espresso;
+                    border: 1px solid rgb(0 0 0 / 10%);
+                    border-radius: 6px;
+                    padding: 0.25rem 0.65rem;
+                    cursor: pointer;
+                }
+            }
         }
 
         .certif-modal-placeholder {
@@ -249,6 +291,7 @@ Certifications.css
         .certif-modal-desc {
             font-size: 0.94rem;
             line-height: 1.6;
+            white-space: pre-line;
             @apply text-espresso/85;
         }
 
@@ -277,20 +320,20 @@ Certifications.css
     }
 }
 
-@media (max-width: 600px) {
-    .certifs-section .certif-row {
-        flex-wrap: wrap;
-    }
-}
-
-@media (min-width: 768px) {
+@media (min-width: 640px) {
     .certifs-section {
-        padding: 3.5rem 8% 5rem;
+        .certifs-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
     }
 }
 
 @media (min-width: 1024px) {
     .certifs-section {
         padding: 4rem 10% 5.5rem;
+
+        .certifs-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
     }
 }
