@@ -159,7 +159,7 @@ function Contact({ profil }) {
                         className='contact-submit'
                         disabled={status.loading}
                     >
-                        {status.loading ? 'Envoi en cours...' : 'Envoyer le message'}
+                        {status.loading ? 'Envoi en cours...' : 'Envoyer'}
                     </button>
                 </form>
             </div>
