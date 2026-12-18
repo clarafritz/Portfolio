@@ -121,7 +121,7 @@ VALUES (
 );
 
 INSERT INTO projets (titre, categorie, statut, resume, description, ameliorations, technologies, lien_demo, lien_github) VALUES
-('CryptoLab V1', 'cyber', 'En ligne',
+('CryptoLab', 'cyber', 'En ligne',
  'Laboratoire web de chiffrement César, analyse fréquentielle et attaque par force brute automatique.',
  'Outil de cryptanalyse classique développé en Python et Flask pour m''accompagner dans mes challenges Root-Me. Il permet de chiffrer et déchiffrer un message (26 décalages), de visualiser la distribution des lettres (A–Z) par rapport à la moyenne française, et de casser automatiquement un texte chiffré grâce à un double algorithme : correspondance avec un lexique de 30 000 mots (Lexique 4.1) et écart statistique.',
  '- Dictionnaire et fréquences anglaises avec sélecteur FR/EN
@@ -131,7 +131,7 @@ INSERT INTO projets (titre, categorie, statut, resume, description, amelioration
  'https://clarafritz.pythonanywhere.com',
  'https://github.com/clarafritz/CryptoLab'),
 
-('Bloom V1', 'fullstack', 'En ligne',
+('Bloom', 'fullstack', 'En ligne',
  'Application web combinant calendrier interactif, gestionnaire de tâches, notes et suivi d''objectifs.',
  'Outil de productivité conçu pour centraliser l''organisation quotidienne : création, filtrage et suivi des tâches intégrés à une vue calendrier dynamique, accompagnés d''un espace de prise de notes et d''une section dédiée aux objectifs (goals).',
  '- Remplacement du stockage local par une base de données persistante avec authentification multi-utilisateurs
@@ -140,7 +140,7 @@ INSERT INTO projets (titre, categorie, statut, resume, description, amelioration
  'https://todolist-bloom.vercel.app',
  'https://github.com/clarafritz/Todolist'),
 
-('Portfolio Cyber & Fullstack', 'fullstack', 'En cours',
+('Portfolio Cybersécurité & Fullstack', 'fullstack', 'En cours',
  'Portfolio administrable avec API REST sécurisée et base de données MySQL.',
  'Conception et développement d''une application fullstack complète permettant de présenter mes projets cyber et web, mes statistiques CTF et mon parcours, pilotée par un back-office sécurisé (JWT et bcrypt).',
  '- Synchronisation automatique des points et challenges validés sur TryHackMe et Root-Me',
@@ -232,3 +232,13 @@ INSERT INTO certification_images (certification_id, image, ordre) VALUES
 (5, '/images/certifs/Module2.png', 2),
 (5, '/images/certifs/Module3.png', 3),
 (5, '/images/certifs/Module4.png', 4);
+
+INSERT INTO projet_images (projet_id, image, ordre) VALUES
+(1, '/images/projets/Cryptolab1.png', 1),
+(1, '/images/projets/Cryptolab2.png', 2),
+(1, '/images/projets/Cryptolab3.png', 3),
+(2, '/images/projets/Bloom1.png', 1),
+(2, '/images/projets/Bloom2.png', 2),
+(2, '/images/projets/Bloom3.png', 3),
+(2, '/images/projets/Bloom4.png', 4),
+(2, '/images/projets/Bloom5.png', 5);

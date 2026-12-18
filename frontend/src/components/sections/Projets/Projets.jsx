@@ -231,27 +231,42 @@ function Projets({ projets = [] }) {
                                     alt={selectedProjet.titre}
                                 />
                                 {modalImages.length > 1 && (
-                                    <div className='projet-modal-carousel-nav'>
-                                        <button type='button' onClick={imagePrecedente}>←</button>
-                                        <span>{imageIndex + 1} / {modalImages.length}</span>
-                                        <button type='button' onClick={imageSuivante}>→</button>
-                                    </div>
+                                    <>
+                                        <button
+                                            type='button'
+                                            className='projet-carousel-arrow is-prev'
+                                            aria-label='Image précédente'
+                                            onClick={imagePrecedente}
+                                        >
+                                            ‹
+                                        </button>
+                                        <button
+                                            type='button'
+                                            className='projet-carousel-arrow is-next'
+                                            aria-label='Image suivante'
+                                            onClick={imageSuivante}
+                                        >
+                                            ›
+                                        </button>
+                                        <span className='projet-carousel-counter'>
+                                            {imageIndex + 1} / {modalImages.length}
+                                        </span>
+                                    </>
                                 )}
                             </div>
                         )}
 
-                        <div className='projet-badges'>
-                            <span className={`projet-badge-cat is-${selectedProjet.categorie}`}>
-                                {formatCategorie(selectedProjet.categorie)}
-                            </span>
-                            <span className={`projet-badge-statut ${getStatutClass(selectedProjet.statut)}`}>
-                                {selectedProjet.statut}
-                            </span>
+                        <div className='projet-modal-header'>
+                            <h3 className='projet-modal-title'>{selectedProjet.titre}</h3>
+                            <div className='projet-badges'>
+                                <span className='projet-badge-cat'>
+                                    {formatCategorie(selectedProjet.categorie)}
+                                </span>
+                                <span className={`projet-badge-statut ${getStatutClass(selectedProjet.statut)}`}>
+                                    {selectedProjet.statut}
+                                </span>
+                            </div>
                         </div>
-
-                        <h3 id='modal-projet-title' className='projet-modal-title'>
-                            {selectedProjet.titre}
-                        </h3>
 
                         <p className='projet-modal-desc'>{selectedProjet.description}</p>
 
