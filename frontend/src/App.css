@@ -1,74 +1,242 @@
 /* ----------------------------
-App.css -> Styles portfolio 
+App.css -> Styles portfolio (Hero / Accueil)
 
-==> Thème : utilise palette couleurs dans index.css
-==> Responsive : codé en mobile first
+==> Thème : variables définies dans index.css
+==> Responsive : mobile first (terminal sous le texte, 2 colonnes dès 1024px)
 ---------------------------- */
-@reference './index.css';
 
 
 /* ----- Section ACCUEIL */
 .hero {
-  min-height: 100vh;
+  min-height: calc(100vh - 60px);
   display: flex;
   align-items: center;
-  padding: 3rem 6%;
+  padding: 2.5rem 6%;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 10%, rgba(56, 189, 248, 0.07), transparent 70%),
+    var(--bg-primary);
 
-  .hero-content {
+  .hero-grid {
     width: 100%;
-    max-width: 850px;
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: center;
+    animation: fade-up 0.7s ease-out both;
   }
 
-  .hero-label {
-    @apply text-taupe; 
+  .hero-content {
+    min-width: 0;
+  }
 
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
+  /* Badge de disponibilité court + point vert pulsant */
+  .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    max-width: 100%;
+    margin-bottom: 1.25rem;
+    padding: 0.4rem 0.8rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &::before {
+      content: '';
+      flex-shrink: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--status-green);
+      animation: pulse 2s ease-out infinite;
+    }
   }
 
   .hero-title {
-    /* 2.5rem : taille minimale / 10vw : taille varie selon écran / 4rem : taille max */
-    font-size: clamp(2.5rem, 10vw, 4rem);
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 600;
-    line-height: 1.1;
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: var(--text-primary);
 
     span {
-      @apply text-terracotta;
-      font-style: italic; 
+      color: var(--accent);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
     }
   }
 
   .hero-description {
-    max-width: 600px;
+    max-width: 520px;
+    margin-top: 1.1rem;
+    font-size: 0.93rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  .hero-description strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
     margin-top: 1.5rem;
-    font-size: 1rem;
-    line-height: 1.8;
   }
 
   .hero-button {
-    @apply bg-terracotta text-cream;
-
     display: inline-block;
-    margin-top: 2rem;
-    padding: 0.9rem 1.5rem;
-    border-radius: 4px;
+    padding: 0.55rem 1.05rem;
+    background-color: var(--btn);
+    color: #fff;
+    border: 1px solid var(--btn);
+    border-radius: 8px;
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: 0.84rem;
     font-weight: 600;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 
     &:hover {
-      transform: translateY(-3px);
+      transform: translateY(-1px);
+      background-color: var(--btn-hover);
+      border-color: var(--btn-hover);
     }
-    &:focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: 4px;
+
+    &.is-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+
+      &:hover {
+        background-color: var(--bg-surface);
+        border-color: var(--border-hover);
+        color: var(--accent);
+      }
     }
   }
+
+  /* Pastilles de liens (LinkedIn, mail, GitHub, WhatsApp) */
+  .hero-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .hero-social-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+
+    svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    &:hover {
+      color: var(--accent);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+  }
+
+  /* ----- Terminal macOS */
+  .hero-terminal {
+    min-width: 0;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.55rem 0.8rem;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .terminal-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: rgba(148, 163, 184, 0.35);
+  }
+
+  .terminal-dot:nth-child(1) { background-color: rgba(248, 113, 113, 0.55); }
+  .terminal-dot:nth-child(2) { background-color: rgba(251, 191, 36, 0.5); }
+  .terminal-dot:nth-child(3) { background-color: rgba(40, 200, 64, 0.5); }
+
+  .terminal-title {
+    flex: 1;
+    margin-right: 40px; /* centre le titre malgré les 3 points */
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .terminal-body {
+    margin: 0;
+    padding: 0.9rem 1rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    line-height: 1.65;
+    color: var(--text-primary);
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .t-prompt {
+    color: var(--accent);
+  }
+
+  .terminal-cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    vertical-align: text-bottom;
+    background-color: var(--text-primary);
+    animation: blink 1.1s steps(1) infinite;
+  }
+}
+
+/* Message d'erreur API */
+.api-warning {
+  max-width: 1100px;
+  margin: 1rem auto;
+  padding: 0.65rem 0.9rem;
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: 8px;
+  color: var(--danger-text);
+  font-size: 0.85rem;
 }
 
 
@@ -76,31 +244,39 @@ App.css -> Styles portfolio
 /* TABLETTE : à partir de 768px */
 @media (min-width: 768px) {
   .hero {
-    padding: 4rem 8%;
+    padding: 3rem 8%;
 
     .hero-label {
-      font-size: 0.85rem;
+      font-size: 0.74rem;
     }
-    .hero-title {
-      font-size: clamp(4rem, 7vw, 5rem);
-    }
-    .hero-description {
-      font-size: 1.1rem;
+    .hero-terminal .terminal-body {
+      font-size: 0.76rem;
     }
   }
 }
 
-/* ORDINATEUR : à partir de 1024px */
+/* ORDINATEUR : à partir de 1024px -> 2 colonnes */
 @media (min-width: 1024px) {
   .hero {
-    padding: 5rem 10%;
+    padding: 3.5rem 8%;
 
-    .hero-title {
-      font-size: clamp(5rem, 6vw, 6rem);
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 3rem;
     }
-    .hero-description {
-      font-size: 1.15rem;
+    .hero-title {
+      font-size: clamp(2.8rem, 3.6vw, 3.4rem);
+    }
+    .hero-terminal .terminal-body {
+      font-size: 0.74rem;
     }
   }
 }
 
+/* Mobile : le badge peut passer sur 2 lignes plutôt que d'être tronqué */
+@media (max-width: 639px) {
+  .hero .hero-label {
+    white-space: normal;
+    border-radius: 12px;
+  }
+}

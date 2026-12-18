@@ -3,6 +3,7 @@ Parcours.jsx -> ajout section pour unifier formations + expériences
 
 ==> Affiche : frise chronologique depuis la BDD (date/type à gauche, carte à droite)
 ---------------------------- */
+import { useEffect, useRef } from 'react';
 import './Parcours.css';
 
 
@@ -10,6 +11,29 @@ import './Parcours.css';
 // Paramètres : experiences (tableau d'objets BDD), loading (booléen)
 // Return : JSX
 function Parcours({ experiences = [], loading }) {
+  const timelineRef = useRef(null);
+
+  //REFONTE DA : ligne qui agit comme le scroll
+  useEffect(() => {
+    const el = timelineRef.current;
+    if (!el) return undefined;
+
+    const update = () => {
+      const rect = el.getBoundingClientRect();
+      const trigger = window.innerHeight * 0.6;
+      const ratio = (trigger - rect.top) / rect.height;
+      el.style.setProperty('--progress', Math.min(1, Math.max(0, ratio)).toFixed(3));
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [loading, experiences.length]);
+
   if (loading) {
     return (
       <section className="parcours" id="parcours">
@@ -32,7 +56,8 @@ function Parcours({ experiences = [], loading }) {
     <section className="parcours" id="parcours">
       <h2 className="parcours-heading">Parcours</h2>
 
-      <div className="parcours-timeline">
+      <div className="parcours-timeline" ref={timelineRef}>
+        <span className="parcours-progress" aria-hidden="true" />
         {experiences.map((item) => {
           let typeLabel = 'Stage';
           let typeClasse = 'is-experience';

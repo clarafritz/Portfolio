@@ -1,11 +1,11 @@
 /* ----------------------------
-Certifications.css 
+Certifications.css
 ---------------------------- */
-@reference '../../../index.css';
 
 .certifs-section {
-    @apply bg-cream text-espresso;
-    padding: 3rem 6% 4.5rem;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    padding: 2.5rem 6% 3.5rem;
 
     .certifs-container {
         max-width: 1100px;
@@ -16,19 +16,20 @@ Certifications.css
         margin-bottom: 2rem;
 
         .certifs-kicker {
-            @apply text-terracotta;
+            color: var(--accent);
             display: block;
+            font-family: var(--font-mono);
             font-size: 0.75rem;
-            font-weight: 600;
+            font-weight: 500;
             letter-spacing: 0.14em;
             text-transform: uppercase;
             margin-bottom: 0.4rem;
         }
 
         .certifs-title {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 2rem;
+            font-size: 1.9rem;
             font-weight: 700;
+            letter-spacing: -0.02em;
             line-height: 1.15;
         }
     }
@@ -36,35 +37,37 @@ Certifications.css
     .certifs-grid {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 1.25rem;
+        gap: 1rem;
     }
 
     .certif-card {
-        @apply bg-beige/60;
-        border: 1px solid rgb(0 0 0 / 8%);
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
         border-radius: 14px;
         overflow: hidden;
         display: flex;
         flex-direction: column;
         cursor: pointer;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 
         &:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 28px rgb(0 0 0 / 8%);
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-hover);
         }
 
-        &:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: 4px;
-        }
-
+        /* Fond clair conservé derrière les logos : ils restent lisibles */
         .certif-cover {
             width: 100%;
-            height: 130px;
+            height: 110px;
             overflow: hidden;
-            background-color: #ffffff;
-            border-bottom: 1px solid rgb(0 0 0 / 6%);
+            background-color: #E2E8F0;
+            border-bottom: 1px solid var(--border-subtle);
+
+            /* Bannières pleine largeur (TryHackMe) : pas de fond clair visible sur les bords */
+            &:has(.is-full) {
+                background-color: var(--bg-raised);
+            }
 
             .certif-cover-logo {
                 width: 100%;
@@ -73,8 +76,11 @@ Certifications.css
                 padding: 1.15rem 2rem;
 
                 &.is-full {
+                    display: block;
                     object-fit: cover;
                     padding: 0;
+                    border: 0;
+                    transform: scale(1.03); /* masque le fin liseré blanc des bords */
                 }
             }
 
@@ -88,14 +94,15 @@ Certifications.css
                 gap: 0.25rem;
                 padding: 0.75rem;
                 text-align: center;
-                @apply text-espresso/50;
+                background-color: var(--bg-raised);
+                color: var(--text-secondary);
 
                 .certif-cover-initials {
-                    font-family: 'Cormorant Garamond', Georgia, serif;
-                    font-size: 1.9rem;
-                    font-weight: 700;
+                    font-family: var(--font-mono);
+                    font-size: 1.7rem;
+                    font-weight: 600;
                     line-height: 1;
-                    @apply text-terracotta/80;
+                    color: var(--accent);
                 }
 
                 .certif-cover-org {
@@ -108,43 +115,44 @@ Certifications.css
         }
 
         .certif-body {
-            padding: 1.1rem 1.15rem 0.75rem;
+            padding: 0.9rem 1rem 0.6rem;
             flex: 1;
             display: flex;
             flex-direction: column;
             gap: 0.45rem;
 
             .certif-name {
-                font-family: 'Cormorant Garamond', Georgia, serif;
-                font-size: 1.35rem;
+                font-size: 1.05rem;
                 font-weight: 700;
-                line-height: 1.2;
+                line-height: 1.25;
+                color: var(--text-primary);
             }
 
             .certif-org-italic {
                 font-size: 0.8rem;
                 font-style: italic;
-                @apply text-espresso/70;
+                color: var(--text-secondary);
             }
 
             /* limite a 2 lignes propres sur la mini-carte */
             .certif-summary {
                 font-size: 0.84rem;
-                line-height: 1.45;
-                @apply text-espresso/80;
+                line-height: 1.5;
+                color: var(--text-secondary);
                 display: -webkit-box;
                 -webkit-line-clamp: 2;
+                line-clamp: 2;
                 -webkit-box-orient: vertical;
                 overflow: hidden;
             }
         }
 
         .certif-footer {
-            padding: 0.75rem 1.15rem 1rem;
-            border-top: 1px solid rgb(0 0 0 / 6%);
+            padding: 0.6rem 1rem 0.8rem;
+            border-top: 1px solid var(--border-subtle);
 
             .certif-more {
-                @apply text-terracotta;
+                color: var(--accent);
                 font-size: 0.8rem;
                 font-weight: 600;
             }
@@ -166,14 +174,19 @@ Certifications.css
         letter-spacing: 0.03em;
 
         &.is-ctf {
-            @apply bg-espresso text-cream;
+            background-color: rgba(99, 102, 241, 0.14);
+            color: #C7D2FE;
+            border: 1px solid rgba(129, 140, 248, 0.25);
         }
 
         &.is-certif {
-            @apply bg-terracotta text-cream;
+            background-color: rgba(30, 58, 138, 0.28);
+            color: #93C5FD;
+            border: 1px solid rgba(96, 165, 250, 0.25);
         }
     }
 
+    /* Statuts : pas de vert (réservé au Hero) */
     .certif-badge-statut {
         font-size: 0.7rem;
         font-weight: 600;
@@ -182,17 +195,21 @@ Certifications.css
         white-space: nowrap;
 
         &.is-done {
-            background-color: rgb(34 110 70 / 12%);
-            color: #1f5c3b;
+            background-color: rgba(34, 197, 94, 0.12);
+            color: #86EFAC;
+            border: 1px solid rgba(34, 197, 94, 0.25);
         }
 
         &.is-progress {
-            @apply bg-terracotta/15 text-terracotta;
+            background-color: rgba(56, 189, 248, 0.12);
+            color: #7DD3FC;
+            border: 1px solid rgba(56, 189, 248, 0.25);
         }
 
         &.is-planned {
-            background-color: rgb(0 0 0 / 7%);
-            @apply text-espresso/75;
+            background-color: rgba(148, 163, 184, 0.12);
+            color: #94A3B8;
+            border: 1px solid rgba(148, 163, 184, 0.2);
         }
     }
 
@@ -200,16 +217,19 @@ Certifications.css
         position: fixed;
         inset: 0;
         z-index: 200;
-        background-color: rgb(0 0 0 / 50%);
+        background-color: rgba(2, 4, 8, 0.78);
         backdrop-filter: blur(4px);
         display: flex;
         align-items: center;
         justify-content: center;
         padding: 1rem;
+        animation: fade-up 0.25s ease-out both;
     }
 
     .certif-modal {
-        @apply bg-cream text-espresso;
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        border: 1px solid var(--border-subtle);
         position: relative;
         width: 100%;
         max-width: 640px;
@@ -217,7 +237,7 @@ Certifications.css
         overflow-y: auto;
         border-radius: 16px;
         padding: 1.75rem;
-        box-shadow: 0 20px 50px rgb(0 0 0 / 20%);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
         display: flex;
         flex-direction: column;
         gap: 0.85rem;
@@ -229,31 +249,41 @@ Certifications.css
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            border: 1px solid rgb(0 0 0 / 12%);
-            @apply bg-beige text-espresso;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-raised);
+            color: var(--text-primary);
             cursor: pointer;
+            transition: border-color 0.15s ease, color 0.15s ease;
+
+            &:hover {
+                border-color: var(--border-hover);
+                color: var(--accent);
+            }
         }
 
         .certif-modal-org {
-            @apply text-terracotta;
-            font-size: 0.78rem;
-            font-weight: 600;
+            color: var(--accent);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 0.1em;
+            padding-right: 2.5rem;
         }
 
         .certif-modal-title {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.75rem;
+            font-size: 1.5rem;
             font-weight: 700;
+            letter-spacing: -0.01em;
             line-height: 1.2;
+            padding-right: 2.5rem;
         }
 
         .certif-modal-image {
             width: 100%;
             border-radius: 10px;
             overflow: hidden;
-            border: 1px solid rgb(0 0 0 / 10%);
+            border: 1px solid var(--border-subtle);
 
             img {
                 width: 100%;
@@ -267,21 +297,30 @@ Certifications.css
                 align-items: center;
                 gap: 0.75rem;
                 padding: 0.6rem;
-                font-size: 0.85rem;
+                font-family: var(--font-mono);
+                font-size: 0.82rem;
+                color: var(--text-secondary);
 
                 button {
-                    @apply bg-beige text-espresso;
-                    border: 1px solid rgb(0 0 0 / 10%);
+                    background-color: var(--bg-raised);
+                    color: var(--text-primary);
+                    border: 1px solid var(--border-subtle);
                     border-radius: 6px;
                     padding: 0.25rem 0.65rem;
                     cursor: pointer;
+
+                    &:hover {
+                        border-color: var(--border-hover);
+                        color: var(--accent);
+                    }
                 }
             }
         }
 
         .certif-modal-placeholder {
-            @apply bg-beige/70 text-espresso/70;
-            border: 1px dashed rgb(0 0 0 / 20%);
+            background-color: var(--bg-raised);
+            color: var(--text-secondary);
+            border: 1px dashed var(--border-subtle);
             border-radius: 10px;
             padding: 1.5rem;
             text-align: center;
@@ -290,9 +329,9 @@ Certifications.css
 
         .certif-modal-desc {
             font-size: 0.94rem;
-            line-height: 1.6;
+            line-height: 1.65;
             white-space: pre-line;
-            @apply text-espresso/85;
+            color: var(--text-secondary);
         }
 
         .certif-modal-links {
@@ -307,16 +346,36 @@ Certifications.css
                 font-weight: 600;
                 padding: 0.55rem 1rem;
                 border-radius: 8px;
+                border: 1px solid transparent;
+                transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 
                 &.is-primary {
-                    @apply bg-terracotta text-cream;
+                    background-color: var(--btn);
+                    color: #fff;
+
+                    &:hover {
+                        background-color: var(--btn-hover);
+                    }
                 }
 
                 &.is-secondary {
-                    @apply bg-beige text-espresso;
+                    background-color: transparent;
+                    color: var(--text-primary);
+                    border-color: var(--border-subtle);
+
+                    &:hover {
+                        border-color: var(--border-hover);
+                        color: var(--accent);
+                    }
                 }
             }
         }
+    }
+}
+
+@media (max-width: 600px) {
+    .certifs-section .certif-modal {
+        padding: 1.25rem 1.1rem;
     }
 }
 
@@ -330,7 +389,7 @@ Certifications.css
 
 @media (min-width: 1024px) {
     .certifs-section {
-        padding: 4rem 10% 5.5rem;
+        padding: 3rem 10% 4rem;
 
         .certifs-grid {
             grid-template-columns: repeat(3, 1fr);

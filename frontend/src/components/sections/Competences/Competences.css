@@ -4,30 +4,38 @@ Competences.css
 .competences {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 5rem 2rem;
+    padding: 3.75rem 2rem;
 }
 
 .competences-heading {
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 700;
-    color: #3a2e28;
-    margin: 0 0 3rem 0;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin: 0 0 2.25rem 0;
 }
 
 .competences-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    gap: 1.1rem;
     align-items: stretch;
 }
 
 .competence-categorie-card {
-    background-color: #ffffff;
-    border: 1px solid #eadfd7;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
     border-radius: 14px;
-    padding: 1.75rem 1.5rem;
+    padding: 1.3rem 1.2rem;
     display: flex;
     flex-direction: column;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.competence-categorie-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
 }
 
 .competence-categorie-header {
@@ -41,23 +49,18 @@ Competences.css
     width: 34px;
     height: 34px;
     border-radius: 8px;
-    background-color: #f3e6e0;
-    color: #a66853;
+    background-color: var(--accent-soft);
+    color: var(--accent);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 }
 
-.competence-categorie-card:nth-child(2) .competence-categorie-icon {
-    background-color: #e6ecea;
-    color: #3a6b5c;
-}
-
 .competence-categorie-title {
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 700;
-    color: #2f2520;
+    color: var(--text-primary);
     margin: 0;
 }
 
@@ -67,15 +70,16 @@ Competences.css
     gap: 0.5rem;
     padding-bottom: 1.1rem;
     margin-bottom: 0.35rem;
-    border-bottom: 1.5px solid #f0e6df;
+    border-bottom: 1px solid var(--border-subtle);
 }
 
+/* Fond clair conservé : les logos de technos restent lisibles */
 .competence-tool-badge {
     width: 34px;
     height: 34px;
     border-radius: 8px;
-    background-color: #faf6f3;
-    border: 1px solid #ede3dc;
+    background-color: #E2E8F0;
+    border: 1px solid var(--border-subtle);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -100,8 +104,8 @@ Competences.css
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    padding: 0.85rem 0;
-    border-bottom: 1px solid #f2eae4;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .competence-item:last-child {
@@ -116,17 +120,17 @@ Competences.css
 }
 
 .competence-nom {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    color: #2f2520;
+    color: var(--text-primary);
     line-height: 1.35;
 }
 
 .competence-detail {
     margin: 0;
-    font-size: 0.84rem;
-    line-height: 1.45;
-    color: #6b5b52;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
 }
 
 .competence-logo {
@@ -136,6 +140,15 @@ Competences.css
 }
 
 @media (max-width: 900px) {
+    .competences {
+        padding: 3.5rem 1.25rem;
+    }
+
+    .competences-heading {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+
     .competences-grid {
         grid-template-columns: 1fr;
     }

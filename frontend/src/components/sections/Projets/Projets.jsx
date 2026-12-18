@@ -259,7 +259,7 @@ function Projets({ projets = [] }) {
                         <div className='projet-modal-header'>
                             <h3 className='projet-modal-title'>{selectedProjet.titre}</h3>
                             <div className='projet-badges'>
-                                <span className='projet-badge-cat'>
+                                <span className={`projet-badge-cat is-${selectedProjet.categorie}`}>
                                     {formatCategorie(selectedProjet.categorie)}
                                 </span>
                                 <span className={`projet-badge-statut ${getStatutClass(selectedProjet.statut)}`}>

@@ -15,8 +15,19 @@ import Contact from './components/sections/Contact/Contact';
 import Admin from './components/admin/Admin';
 import Parcours from './components/sections/Parcours/Parcours';
 
+//REFONTE DA
+// Fonction : met en gras léger EFREI Paris / stage / alternance dans l'accroche (affichage uniquement)
+// Paramètre : texte (string)
+// Return : tableau de nœuds React
+function highlightTerms(text) {
+  if (!text) return '';
+  const regex = /(EFREI Paris|stage|alternance)/gi;
+  return text.split(regex).map((part, i) =>
+    regex.test(part) ? <strong key={i} className="hero-highlight">{part}</strong> : part
+  );
+}
 
-//Fonction : affiche le contenu principal du portfolio 
+//Fonction : affiche le contenu principal du portfolio
 //Paramètre : aucun 
 //Return : du JSX (élément affiché par React)
 function App() {
@@ -88,16 +99,17 @@ function App() {
 
         <main>
           <section className='hero' id='home'>
+           <div className='hero-grid'>
 
             <div className='hero-content'>
               <p className='hero-label'>
-                {profil?.disponibilite || "Recherche d'un stage de 4 mois (avril – juillet 2027) et d'une alternance (dès septembre 2027) en cybersécurité"}
+                Disponible : Stage (avril – juillet 2027) · Alternance (septembre 2027)
               </p>
               <h1 className='hero-title'>
                 Bonjour, moi c'est <span>Clara.</span>
               </h1>
               <p className='hero-description'>
-                {profil?.accroche || "Comprendre comment une application est conçue pour mieux en appréhender les failles et la sécuriser. Actuellement en Bachelor Développement Fullstack, je suis admise en Bachelor 3 Cybersécurité & Ethical Hacking à l'EFREI Paris pour septembre 2027. Je suis à la recherche d'un stage de 4 mois (5 avril – 31 juillet 2027) suivi d'une alternance de 12 mois dès septembre 2027 en cybersécurité (renouvelable 24 mois pour la poursuite en Bac+5), idéalement au sein de la même entreprise."}
+                {highlightTerms(profil?.accroche || "Comprendre comment une application est conçue pour mieux en appréhender les failles et la sécuriser. Actuellement en Bachelor Développement Fullstack, je suis admise en Bachelor 3 Cybersécurité & Ethical Hacking à l'EFREI Paris pour septembre 2027. Je suis à la recherche d'un stage de 4 mois (5 avril – 31 juillet 2027) suivi d'une alternance de 12 mois dès septembre 2027 en cybersécurité (renouvelable 24 mois pour la poursuite en Bac+5), idéalement au sein de la même entreprise.")}
               </p>
 
               {/* refonte : changement btn accueil : CV + me contacter */}
@@ -178,6 +190,30 @@ function App() {
                 )}
               </div>
             </div>
+
+            {/* Terminal macOS décoratif */}
+            <div className='hero-terminal' role='img' aria-label='Présentation sous forme de terminal'>
+              <div className='terminal-bar'>
+                <span className='terminal-dot' />
+                <span className='terminal-dot' />
+                <span className='terminal-dot' />
+                <span className='terminal-title'>clara@portfolio — zsh</span>
+              </div>
+              <pre className='terminal-body'>
+<span className='t-prompt'>clara@portfolio:~$</span> whoami{'\n'}
+Clara Fritz — Admise B3 Cybersécurité &amp; Ethical Hacking (EFREI){'\n\n'}
+<span className='t-prompt'>clara@portfolio:~$</span> cat disponibilite.txt{'\n'}
+&gt; Stage (4 mois)       : 05/04/2027 – 31/07/2027{'\n'}
+&gt; Alternance (12m)     : Dès septembre 2027 (+24m en option Bac+5){'\n'}
+&gt; Localisation         : Levallois-Perret / Île-de-France{'\n\n'}
+<span className='t-prompt'>clara@portfolio:~$</span> ls focus/{'\n'}
+web_security/   cryptanalyse/   reseaux_tcp_ip/   fullstack/{'\n\n'}
+<span className='t-prompt'>clara@portfolio:~$</span> ls profiles/{'\n'}
+github: clarafritz   root-me: clarafritz   tryhackme: clarafritz{'\n\n'}
+<span className='t-prompt'>clara@portfolio:~$</span> <span className='terminal-cursor' />
+              </pre>
+            </div>
+           </div>
           </section>
 
           {error && <p className='api-warning'>{error}</p>}

@@ -1,14 +1,19 @@
+/* ----------------------------
+Parcours.css -> frise chronologique
+---------------------------- */
+
 .parcours {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 5rem 2rem;
+  padding: 3.75rem 2rem;
 }
 
 .parcours-heading {
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 700;
-  color: #3a2e28;
-  margin: 0 0 3rem 0;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0 0 2.25rem 0;
 }
 
 .parcours-timeline {
@@ -18,14 +23,14 @@
 
 .parcours-row {
   display: grid;
-  grid-template-columns: 185px 36px 1fr;
+  grid-template-columns: 165px 32px 1fr;
   align-items: stretch;
 }
 
 /* Colonne gauche : période + type */
 .parcours-left {
   text-align: right;
-  padding-top: 1.35rem;
+  padding-top: 1.1rem;
   padding-right: 0.75rem;
   display: flex;
   flex-direction: column;
@@ -34,9 +39,10 @@
 }
 
 .parcours-periode {
-  font-size: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
   font-weight: 500;
-  color: #6b5b52;
+  color: var(--text-secondary);
 }
 
 .parcours-type {
@@ -48,11 +54,11 @@
 }
 
 .parcours-type.is-formation {
-  color: #b87a67;
+  color: var(--accent);
 }
 
 .parcours-type.is-experience {
-  color: #3a6b5c;
+  color: var(--text-primary);
 }
 
 /* Axe central vertical + point */
@@ -67,33 +73,42 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 1.5px;
-  background-color: #d6c5ba;
+  width: 2px;
+  background-color: var(--accent);
+  opacity: 0.35;
 }
 
 .parcours-dot {
   position: relative;
   z-index: 1;
-  margin-top: 1.55rem;
-  width: 11px;
-  height: 11px;
+  margin-top: 1.3rem;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background-color: #f7f3ef;
-  border: 2px solid #8a7970;
+  background-color: var(--bg-primary);
+  border: 2px solid var(--accent);
 }
 
 .parcours-row.is-experience .parcours-dot {
-  background-color: #3a6b5c;
-  border-color: #3a6b5c;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 /* Colonne droite : carte */
 .parcours-card {
-  background-color: #ffffff;
-  border: 1px solid #eadfd7;
-  border-radius: 12px;
-  padding: 1.35rem 1.6rem;
-  margin-bottom: 1.5rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 1.05rem 1.25rem;
+  margin-bottom: 1.1rem;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.parcours-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
 }
 
 .parcours-card-header {
@@ -107,12 +122,15 @@
   width: 40px;
   height: 40px;
   object-fit: contain;
+  border-radius: 8px;
+  background-color: #F1F5F9;
+  padding: 4px;
 }
 
 .parcours-card-title {
-  font-size: 1.12rem;
+  font-size: 1rem;
   font-weight: 700;
-  color: #2f2520;
+  color: var(--text-primary);
   margin: 0 0 0.3rem 0;
 }
 
@@ -121,19 +139,28 @@
   align-items: center;
   gap: 0.35rem;
   font-size: 0.9rem;
-  color: #7a6a60;
+  color: var(--text-secondary);
   margin: 0;
 }
 
 .parcours-description {
   margin: 0;
   line-height: 1.6;
-  font-size: 0.95rem;
-  color: #4a3f39;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
 }
 
 /* Responsive mobile */
 @media (max-width: 700px) {
+  .parcours {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .parcours-heading {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
   .parcours-row {
     grid-template-columns: 24px 1fr;
   }
@@ -153,5 +180,30 @@
 
   .parcours-card {
     grid-column: 2;
+    padding: 1.1rem 1.15rem;
+  }
+}
+
+/* Ligne de progression au scroll (pilotée par --progress via JS) */
+.parcours-timeline {
+  position: relative;
+  --progress: 0;
+}
+
+.parcours-progress {
+  position: absolute;
+  top: 0;
+  left: calc(165px + 16px - 1px);
+  width: 2px;
+  height: calc(var(--progress) * 100%);
+  background-color: var(--accent);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .parcours-progress {
+    left: 11px;
   }
 }

@@ -1,24 +1,146 @@
 /* ----------------------------
-index.css -> Styles du portfolio 
+index.css -> Styles globaux du portfolio
 
-==> Charge Tailwind CSS + Police texte
+==> Charge Tailwind CSS (reset) + polices
+==> Définit la palette "Dark Bleu Nuit" (variables CSS) + animations communes
 ---------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@1,400;1,500&display=swap');
 @import "tailwindcss";
 
 
-/* Palette couleurs : Autumn */
-@theme {
-  --color-cream: #F8F4EF;
-  --color-beige: #E8D8CD;
-  --color-terracotta: #C58D7B;
-  --color-taupe: #94765F;
-  --color-espresso: #493A34;
+/* ----- Palette & typographie */
+:root {
+  --bg-primary: #07090F;
+  --bg-deep: #04060A;
+  --bg-surface: #0D111A;
+  --bg-raised: #131824;
+  --bg-surface-2: #131824;
+  --bg-input: #0A0D15;
+
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-hover: rgba(56, 189, 248, 0.35);
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+
+  --accent: #38BDF8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --btn: #0284C7;
+  --btn-hover: #0369A1;
+
+  /* Vert : réservé au point de disponibilité du Hero */
+  --status-green: #22C55E;
+
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --danger-text: #FCA5A5;
+  --danger-border: rgba(239, 68, 68, 0.3);
+
+  --font-sans: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', 'Newsreader', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  --radius: 12px;
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
-/* ----- */
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+/* Les ancres ne passent pas sous la navbar sticky */
+section[id] {
+  scroll-margin-top: 96px;
+}
+
 body {
   margin: 0;
-  @apply bg-cream text-espresso;
-  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: rgba(56, 189, 248, 0.3);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+
+/* ----- Animations communes */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Apparition au scroll (CSS pur) : uniquement si le navigateur le supporte */
+@supports (animation-timeline: view()) {
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .parcours-row,
+  .competence-categorie-card,
+  .projet-card,
+  .certif-card,
+  .contact-container {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
 }

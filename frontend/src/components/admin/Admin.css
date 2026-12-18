@@ -1,17 +1,18 @@
 /* ----------------------------
-Admin.css 
+Admin.css
 ---------------------------- */
-@reference '../../index.css';
 
 .admin-section {
-    @apply bg-cream text-espresso;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     min-height: 75vh;
-    padding: 3rem 6% 4rem;
+    padding: 2rem 5% 3rem;
 
     .admin-login-card {
         max-width: 440px;
         margin: 2rem auto;
-        @apply bg-beige/45 border border-espresso/12;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
         border-radius: 14px;
         padding: 2rem;
     }
@@ -36,23 +37,25 @@ Admin.css
     }
 
     .admin-label {
+        font-family: var(--font-mono);
         font-size: 0.75rem;
-        font-weight: 700;
+        font-weight: 500;
         letter-spacing: 0.14em;
-        @apply text-terracotta;
+        text-transform: uppercase;
+        color: var(--accent);
         margin-bottom: 0.35rem;
     }
 
     .admin-title {
-        font-family: 'Cormorant Garamond', Georgia, serif;
-        font-size: 2rem;
+        font-size: 1.6rem;
         font-weight: 700;
+        letter-spacing: -0.02em;
         line-height: 1.15;
     }
 
     .admin-subtitle {
         font-size: 0.92rem;
-        @apply text-espresso/75;
+        color: var(--text-secondary);
         margin: 0.5rem 0 1.5rem;
     }
 
@@ -60,33 +63,39 @@ Admin.css
         display: flex;
         flex-wrap: wrap;
         gap: 0.5rem;
-        border-bottom: 1px solid rgb(0 0 0 / 10%);
+        border-bottom: 1px solid var(--border-subtle);
         padding-bottom: 0.85rem;
         margin-bottom: 1.75rem;
 
         button {
             padding: 0.5rem 0.95rem;
             border-radius: 8px;
+            font-family: inherit;
             font-size: 0.88rem;
             font-weight: 600;
             border: 1px solid transparent;
             background: transparent;
-            @apply text-espresso/75;
+            color: var(--text-secondary);
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 
             &:hover {
-                @apply bg-beige/50 text-espresso;
+                background-color: var(--bg-surface);
+                color: var(--text-primary);
             }
 
             &.active {
-                @apply bg-espresso text-cream;
+                background-color: var(--accent-soft);
+                border-color: var(--border-hover);
+                color: var(--accent);
             }
 
             .badge {
-                @apply bg-terracotta text-cream;
+                background-color: var(--btn);
+                color: #fff;
                 font-size: 0.72rem;
                 padding: 0.1rem 0.45rem;
                 border-radius: 999px;
@@ -94,18 +103,22 @@ Admin.css
         }
     }
 
-    .admin-panel {
-        @apply bg-beige/45 border border-espresso/10;
+    /* Panneaux (Profil, Messages) + cartes d'édition */
+    .admin-panel,
+    .admin-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
         border-radius: 14px;
-        padding: 1.75rem;
+        padding: 1.4rem;
 
         h2 {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             font-weight: 700;
             margin-bottom: 1.25rem;
         }
+    }
 
+    .admin-panel {
         .panel-header {
             display: flex;
             align-items: center;
@@ -122,8 +135,21 @@ Admin.css
             font-weight: 700;
             margin: 2rem 0 1rem;
             padding-top: 1.5rem;
-            border-top: 1px solid rgb(0 0 0 / 10%);
+            border-top: 1px solid var(--border-subtle);
         }
+    }
+
+    /* Onglets d'édition : deux cartes empilées */
+    .admin-edition {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .admin-empty,
+    .empty-text {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
     }
 
     .admin-form {
@@ -131,12 +157,14 @@ Admin.css
         flex-direction: column;
         gap: 1rem;
 
-        &.grid-2 {
+        &.grid-2,
+        &.admin-grid-form {
             display: grid;
             grid-template-columns: 1fr;
             gap: 1rem;
 
-            .full {
+            .full,
+            .full-width {
                 grid-column: 1 / -1;
             }
         }
@@ -149,7 +177,7 @@ Admin.css
             label {
                 font-size: 0.82rem;
                 font-weight: 600;
-                @apply text-espresso/85;
+                color: var(--text-primary);
             }
 
             input,
@@ -157,17 +185,23 @@ Admin.css
             select {
                 padding: 0.6rem 0.8rem;
                 border-radius: 8px;
+                font-family: inherit;
                 font-size: 0.9rem;
-                @apply bg-cream border border-espresso/18 text-espresso;
+                background-color: var(--bg-input);
+                border: 1px solid var(--border-subtle);
+                color: var(--text-primary);
+                transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
                 &:focus {
                     outline: none;
-                    @apply border-terracotta;
+                    border-color: var(--accent);
+                    box-shadow: 0 0 0 3px var(--accent-soft);
                 }
             }
         }
 
-        .admin-login-actions {
+        .admin-login-actions,
+        .admin-form-actions {
             display: flex;
             flex-wrap: wrap;
             gap: 0.75rem;
@@ -181,12 +215,12 @@ Admin.css
         gap: 0.85rem;
 
         .admin-card {
-            @apply bg-cream border border-espresso/10;
+            background-color: var(--bg-raised);
             border-radius: 10px;
             padding: 1rem 1.15rem;
 
             &.unread {
-                @apply border-terracotta/50;
+                border-color: var(--border-hover);
             }
 
             .card-top {
@@ -199,12 +233,13 @@ Admin.css
 
             .card-meta {
                 font-size: 0.82rem;
-                @apply text-espresso/65;
+                color: var(--text-secondary);
                 margin-top: 0.2rem;
             }
 
             .card-body {
                 font-size: 0.9rem;
+                color: var(--text-primary);
                 margin-top: 0.65rem;
                 white-space: pre-line;
             }
@@ -216,11 +251,13 @@ Admin.css
                 border-radius: 999px;
 
                 &.new {
-                    @apply bg-terracotta text-cream;
+                    background-color: var(--btn);
+                    color: #fff;
                 }
 
                 &.read {
-                    @apply bg-espresso/10 text-espresso/70;
+                    background-color: rgba(148, 163, 184, 0.14);
+                    color: var(--text-secondary);
                 }
             }
         }
@@ -233,39 +270,95 @@ Admin.css
         margin-top: 0.75rem;
     }
 
+    /* Liste des éléments enregistrés (onglets d'édition) */
+    .admin-items-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+    }
+
+    .admin-item-row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        padding: 0.9rem 1.1rem;
+        background-color: var(--bg-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+        transition: border-color 0.15s ease;
+
+        &:hover {
+            border-color: var(--border-hover);
+        }
+    }
+
+    .admin-item-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+
+        strong {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        span {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+        }
+    }
+
+    .admin-item-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        flex-shrink: 0;
+    }
+
     .btn-primary,
     .btn-secondary,
     .btn-danger {
-        padding: 0.55rem 1rem;
+        padding: 0.45rem 0.85rem;
         border-radius: 8px;
-        font-size: 0.86rem;
+        font-family: inherit;
+        font-size: 0.82rem;
         font-weight: 600;
         cursor: pointer;
         border: 1px solid transparent;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-primary {
-        @apply bg-espresso text-cream;
+        background-color: var(--btn);
+        color: #fff;
 
         &:hover {
-            @apply bg-terracotta;
+            background-color: var(--btn-hover);
         }
     }
 
     .btn-secondary {
-        @apply bg-cream border-espresso/20 text-espresso;
+        background-color: transparent;
+        border-color: var(--border-subtle);
+        color: var(--text-primary);
 
         &:hover {
-            @apply bg-espresso/8;
+            border-color: var(--border-hover);
+            color: var(--accent);
         }
     }
 
+    /* Rouge adouci : Supprimer / Déconnexion */
     .btn-danger {
-        background: #b91c1c;
-        color: #fff;
+        background-color: var(--danger-bg);
+        border-color: var(--danger-border);
+        color: var(--danger-text);
 
         &:hover {
-            background: #991b1b;
+            background-color: rgba(239, 68, 68, 0.24);
+            border-color: rgba(239, 68, 68, 0.5);
         }
     }
 
@@ -277,23 +370,60 @@ Admin.css
         margin-bottom: 1.25rem;
 
         &.success {
-            background: #dcfce7;
-            color: #166534;
+            background-color: var(--accent-soft);
+            border: 1px solid var(--border-hover);
+            color: var(--accent);
         }
 
         &.error {
-            background: #fee2e2;
-            color: #991b1b;
+            background-color: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: var(--danger-text);
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-section {
+        .admin-login-card,
+        .admin-panel,
+        .admin-card {
+            padding: 1.25rem;
+        }
+
+        .admin-header-actions {
+            width: 100%;
+        }
+
+        .admin-item-actions {
+            .btn-secondary,
+            .btn-danger {
+                flex: 1;
+            }
         }
     }
 }
 
 @media (min-width: 768px) {
     .admin-section {
-        padding: 3.5rem 10% 4.5rem;
+        padding: 2.5rem 10% 3.5rem;
 
-        .admin-form.grid-2 {
+        .admin-form.grid-2,
+        .admin-form.admin-grid-form {
             grid-template-columns: repeat(2, 1fr);
+        }
+
+        /* Desktop : infos à gauche, actions alignées à droite */
+        .admin-item-row {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .admin-item-actions {
+            margin-left: auto;
+            justify-content: flex-end;
         }
     }
 }
